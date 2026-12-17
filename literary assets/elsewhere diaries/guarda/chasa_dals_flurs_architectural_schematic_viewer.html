@@ -1,0 +1,1597 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>chasa dals flurs — architectural schematic folio</title>
+<style>
+  :root {
+    --page-bg: #f4efe6;
+    --surface: #fcf9f3;
+    --rule: #d6cabd;
+    --rule-soft: #e6ddd2;
+    --ink: #5a4b3f;
+    --ink-muted: #857567;
+    --wall-fill: #dfd3c4;
+    --wall-stroke: #756456;
+    --part-fill: #ece3d7;
+    --part-stroke: #7c6b5d;
+    --glass: #d5dfe4;
+    --flue-fill: #e8d5d0;
+    --flue-stroke: #b58c84;
+    --guide: #b6986a;
+    --rose: #e6cfc9;
+    --rose-soft: #f0e3de;
+    --linen: #efe6da;
+    --sage: #85917a;
+    --sage-bg: #e6ece1;
+    --sage-border: #b5c2aa;
+    --sage-ink: #546348;
+    --font-serif: 'Lora', Georgia, serif;
+    --font-sans: Verdana, sans-serif;
+    --font-mono: 'Inconsolata', Consolas, monospace;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--page-bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 12px;
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .app-shell {
+    max-width: 1360px;
+    margin: 0 auto;
+    padding: 14px 18px 18px;
+  }
+
+  /* 1. Compact 4-tier header (Chasa dals Flurs signature, lowercase) */
+  header.sheet-header {
+    text-align: center;
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 5px;
+    padding: 9px 16px 10px;
+    margin-bottom: 8px;
+  }
+
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.11em;
+    color: var(--ink-muted);
+    margin: 0;
+  }
+
+  header.sheet-header h1 {
+    font-family: var(--font-serif);
+    font-weight: normal;
+    font-size: 22px;
+    line-height: 1.22;
+    letter-spacing: 0.015em;
+    color: var(--ink);
+    margin: 1px 0 2px;
+  }
+
+  .subtitle {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 12px;
+    color: var(--ink-muted);
+    margin: 0 0 5px;
+  }
+
+  .scale-pill {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--ink-muted);
+    background: var(--page-bg);
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    padding: 1px 10px;
+  }
+
+  /* 2. Top controls bar (mirroring Hollyberry House) */
+  .controls-bar {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 5px;
+    padding: 7px 12px;
+    margin-bottom: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .control-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 10px;
+  }
+
+  .ctrl-label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--ink-muted);
+    letter-spacing: 0.05em;
+    margin-right: 1px;
+  }
+
+  .btn {
+    font-family: var(--font-sans);
+    font-size: 10.5px;
+    color: var(--ink);
+    background: var(--page-bg);
+    border: 1px solid var(--rule);
+    border-radius: 3px;
+    padding: 3px 9px;
+    cursor: pointer;
+    transition: background-color 0.14s ease, border-color 0.14s ease;
+    line-height: 1.35;
+  }
+
+  .btn:hover {
+    background: var(--rose-soft);
+    border-color: var(--rose);
+  }
+
+  .btn.active {
+    background: #524337;
+    color: var(--surface);
+    border-color: #524337;
+  }
+
+  .toggle-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-family: var(--font-sans);
+    font-size: 10.5px;
+    color: var(--ink);
+    background: var(--page-bg);
+    border: 1px solid var(--rule);
+    border-radius: 3px;
+    padding: 2px 7px;
+    cursor: pointer;
+    user-select: none;
+    line-height: 1.35;
+  }
+
+  .toggle-chip input {
+    accent-color: var(--sage);
+    margin: 0;
+    cursor: pointer;
+    width: 11px;
+    height: 11px;
+  }
+
+  .overlay-sliders {
+    display: none;
+    align-items: center;
+    gap: 10px;
+    padding: 0 4px;
+  }
+
+  .overlay-sliders.visible {
+    display: inline-flex;
+    flex-wrap: wrap;
+  }
+
+  .slider-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--ink-muted);
+    background: var(--page-bg);
+    border: 1px solid var(--rule);
+    border-radius: 3px;
+    padding: 2px 7px;
+  }
+
+  .slider-item input[type="range"] {
+    width: 68px;
+    accent-color: var(--sage);
+    cursor: pointer;
+    margin: 0;
+  }
+
+  /* 3. Main two-column workspace */
+  .workspace {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 258px;
+    gap: 12px;
+    align-items: stretch;
+    margin-bottom: 10px;
+  }
+
+  .left-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 5px;
+    padding: 10px 14px;
+    min-width: 0;
+  }
+
+  .card-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    border-bottom: 1px solid var(--rule-soft);
+    padding-bottom: 4px;
+    margin-bottom: 6px;
+  }
+
+  .card-title {
+    font-family: var(--font-serif);
+    font-weight: normal;
+    font-size: 13px;
+    color: var(--ink);
+    margin: 0;
+  }
+
+  .card-meta {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--ink-muted);
+    white-space: nowrap;
+  }
+
+  .elev-svg {
+    width: 100%;
+    max-height: 390px;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+  }
+
+  .plans-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .plans-grid.hidden {
+    display: none;
+  }
+
+  .plan-svg {
+    width: 100%;
+    max-height: 465px;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+  }
+
+  .overlay-card {
+    display: none;
+  }
+
+  .overlay-card.visible {
+    display: block;
+  }
+
+  .overlay-stage {
+    position: relative;
+    max-width: 440px;
+    margin: 0 auto;
+  }
+
+  .overlay-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .overlay-layer svg {
+    width: 100%;
+    max-height: 360px;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+  }
+
+  .overlay-base svg {
+    width: 100%;
+    max-height: 360px;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+  }
+
+  .overlay-layer .room-hit {
+    pointer-events: auto;
+  }
+
+  /* 4. Right sidebar stack (inspector + drafting notes) */
+  .right-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  aside.inspector {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 5px;
+    padding: 9px 12px 11px;
+  }
+
+  .drafting-notes {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 9px 12px 11px;
+  }
+
+  .inspector-badge {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    letter-spacing: 0.04em;
+    padding: 1px 7px;
+    border-radius: 3px;
+    background: var(--sage-bg);
+    border: 1px solid var(--sage-border);
+    color: var(--sage-ink);
+    margin-bottom: 6px;
+  }
+
+  .inspector-badge.ground {
+    background: #efe7dc;
+    border-color: #cfc0ac;
+    color: #5f4f42;
+  }
+
+  .inspector-badge.upstairs {
+    background: #e6edf0;
+    border-color: #bcccd3;
+    color: #465d67;
+  }
+
+  .inspector-badge.anchor {
+    background: #f0e3de;
+    border-color: #d6b9b1;
+    color: #7a5248;
+  }
+
+  .inspector-badge.study {
+    background: #f0ebe2;
+    border-color: var(--rule);
+    color: #6e5e50;
+  }
+
+  .inspector-heading {
+    font-family: var(--font-serif);
+    font-weight: normal;
+    font-size: 15px;
+    color: var(--ink);
+    margin: 0 0 3px;
+  }
+
+  .inspector-dims {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    color: var(--ink-muted);
+    margin: 0 0 8px;
+  }
+
+  .inspector-copy {
+    font-family: var(--font-serif);
+    font-size: 11.8px;
+    line-height: 1.5;
+    color: var(--ink);
+    margin: 0 0 7px;
+  }
+
+  .inspector-list {
+    margin: 0 0 8px;
+    padding-left: 15px;
+    font-family: var(--font-sans);
+    font-size: 10.5px;
+    line-height: 1.48;
+    color: var(--ink-muted);
+  }
+
+  .inspector-list li {
+    margin-bottom: 4px;
+  }
+
+  .inspector-foot {
+    border-top: 1px dotted var(--rule);
+    padding-top: 6px;
+    font-family: var(--font-mono);
+    font-size: 9.8px;
+    font-style: italic;
+    color: var(--ink-muted);
+    margin: 0;
+  }
+
+  .inspector-reset {
+    margin-top: 8px;
+    width: 100%;
+  }
+
+  .notes-copy {
+    font-family: var(--font-serif);
+    font-size: 11.4px;
+    line-height: 1.5;
+    color: var(--ink);
+    margin: 0 0 8px;
+  }
+
+  .notes-subhead {
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    letter-spacing: 0.05em;
+    color: var(--ink-muted);
+    border-top: 1px dotted var(--rule-soft);
+    padding-top: 6px;
+    margin: 2px 0 5px;
+  }
+
+  .drafting-notes .inspector-list {
+    margin-bottom: 0;
+  }
+
+  /* 5. Bottom full-width schematic legend */
+  .legend-card {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 5px;
+    padding: 9px 14px 10px;
+  }
+
+  .legend-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 5px 16px;
+    margin-bottom: 0;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-family: var(--font-mono);
+    font-size: 10.3px;
+    color: var(--ink);
+  }
+
+  .legend-item svg {
+    width: 30px;
+    height: 14px;
+    flex: 0 0 30px;
+  }
+
+
+  /* SVG interactive & layer states */
+  .room-hit {
+    cursor: pointer;
+    transition: fill-opacity 0.14s ease, stroke-opacity 0.14s ease;
+  }
+
+  .room-hit:hover {
+    fill: var(--rose);
+    fill-opacity: 0.25;
+  }
+
+  .room-hit.selected {
+    fill: var(--sage);
+    fill-opacity: 0.16;
+    stroke: var(--sage);
+    stroke-width: 0.055;
+    stroke-dasharray: 0.18 0.12;
+  }
+
+  .hide-grid .layer-grid { display: none; }
+  .hide-guides .layer-guides { display: none; }
+  .hide-flues .layer-flues { display: none; }
+  .hide-labels .layer-labels { display: none; }
+  .hide-furniture .layer-furniture { display: none; }
+  .hide-flow .layer-flow { display: none; }
+  .hide-exterior .layer-exterior { display: none; }
+
+  @media (max-width: 1100px) {
+    .legend-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 900px) {
+    .workspace {
+      grid-template-columns: 1fr;
+    }
+    .plans-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media print {
+    @page { size: landscape; margin: 10mm; }
+    body {
+      background: #fff !important;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .app-shell {
+      max-width: none;
+      padding: 0;
+    }
+    .controls-bar, aside.inspector {
+      display: none !important;
+    }
+    .workspace {
+      display: block;
+    }
+    .plans-grid {
+      display: grid !important;
+      grid-template-columns: repeat(2, 1fr) !important;
+      gap: 8px !important;
+    }
+    .overlay-card {
+      display: none !important;
+    }
+    .card, header.sheet-header, .legend-card {
+      border-color: #c9bca9;
+      background: #fff;
+      margin-bottom: 6px;
+      padding: 6px 8px;
+    }
+    .right-stack { margin-top: 6px; gap: 6px; }
+    .drafting-notes { break-inside: avoid; padding: 6px 8px; }
+    .drafting-notes .inspector-list { columns: 2; column-gap: 16px; }
+    .drafting-notes .inspector-list li { break-inside: avoid; margin-bottom: 2px; }
+    .elev-svg { max-height: 175px; }
+    .plan-svg { max-height: 235px; }
+  }
+</style>
+</head>
+<body>
+<div class="app-shell">
+
+  <!-- 4-tier compact header -->
+  <header class="sheet-header">
+    <p class="eyebrow">the elsewhere diaries · architectural study</p>
+    <h1>chasa dals flurs — architectural schematic folio</h1>
+    <p class="subtitle">our winter home in guarda, graubünden, switzerland · proportional swiss metric plans</p>
+    <span class="scale-pill">10.00&nbsp;m × 9.00&nbsp;m (~32.8'&nbsp;×&nbsp;29.5') · stone walls 0.60&nbsp;m (~23.6") · partitions 0.15&nbsp;m (~6")</span>
+  </header>
+
+  <!-- 2-row controls bar mirroring Hollyberry House -->
+  <section class="controls-bar" aria-label="schematic viewer controls">
+    <div class="control-row">
+      <span class="ctrl-label">view:</span>
+      <button type="button" class="btn active" id="btnSideBySide">side by side</button>
+      <button type="button" class="btn" id="btnOverlay">stacked overlay</button>
+
+      <div class="overlay-sliders" id="overlaySliders">
+        <label class="slider-item">
+          ground:
+          <input type="range" id="rngGround" min="0" max="100" value="100" aria-label="ground floor opacity">
+          <span id="valGround">100%</span>
+        </label>
+        <label class="slider-item">
+          upstairs:
+          <input type="range" id="rngUpper" min="0" max="100" value="65" aria-label="upstairs opacity">
+          <span id="valUpper">65%</span>
+        </label>
+      </div>
+
+      <span class="ctrl-label" style="margin-left:6px;">export:</span>
+      <button type="button" class="btn" data-export="ground">ground svg</button>
+      <button type="button" class="btn" data-export="upper">upstairs svg</button>
+      <button type="button" class="btn" data-export="elevation">elevation svg</button>
+      <button type="button" class="btn" data-export="combined">combined sheet svg</button>
+      <button type="button" class="btn" id="btnPrint">print sheet</button>
+    </div>
+
+    <div class="control-row">
+      <span class="ctrl-label">layers:</span>
+      <label class="toggle-chip"><input type="checkbox" id="chkGrid" checked> coordinate grid</label>
+      <label class="toggle-chip"><input type="checkbox" id="chkGuides" checked> facade guides</label>
+      <label class="toggle-chip"><input type="checkbox" id="chkFlues" checked> ridge &amp; chimney flues</label>
+      <label class="toggle-chip"><input type="checkbox" id="chkLabels" checked> room labels &amp; dims</label>
+      <label class="toggle-chip"><input type="checkbox" id="chkFurniture" checked> furniture &amp; fixtures</label>
+      <label class="toggle-chip"><input type="checkbox" id="chkFlow" checked> door swings &amp; stair flow</label>
+      <label class="toggle-chip"><input type="checkbox" id="chkExterior" checked> garden &amp; eaves cues</label>
+    </div>
+  </section>
+
+  <!-- Main two-column workspace -->
+  <div class="workspace">
+    <div class="left-stack" id="viewportRoot">
+
+      <!-- Separate Elevation Card -->
+      <section class="card">
+        <div class="card-bar">
+          <h2 class="card-title">front exterior elevation — alignment reference</h2>
+          <span class="card-meta">south facade · x = 0.00 to 10.00 m · ridge x = 5.00 m</span>
+        </div>
+        <div id="elevationMount"></div>
+      </section>
+
+      <!-- Side-by-Side Floor Plan Cards -->
+      <div class="plans-grid" id="plansGrid">
+        <section class="card">
+          <div class="card-bar">
+            <h2 class="card-title">ground floor</h2>
+            <span class="card-meta">garden top · street bottom</span>
+          </div>
+          <div id="groundMount"></div>
+        </section>
+
+        <section class="card">
+          <div class="card-bar">
+            <h2 class="card-title">upstairs</h2>
+            <span class="card-meta">window seat north · bath &amp; sewing south</span>
+          </div>
+          <div id="upperMount"></div>
+        </section>
+      </div>
+
+      <!-- Stacked Overlay Card -->
+      <section class="card overlay-card" id="overlayCard">
+        <div class="card-bar">
+          <h2 class="card-title">stacked alignment overlay</h2>
+          <span class="card-meta">identical origin (0,0) = north-west corner</span>
+        </div>
+        <div class="overlay-stage">
+          <div class="overlay-base" id="overlayBase"></div>
+          <div class="overlay-layer" id="overlayTop"></div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- Right sidebar stack (inspector + drafting notes) -->
+    <div class="right-stack">
+      <aside class="inspector" id="inspector" aria-live="polite">
+        <div class="card-bar">
+          <h2 class="card-title">inspector</h2>
+        </div>
+        <div id="inspectorBody"></div>
+      </aside>
+
+      <section class="card drafting-notes" id="draftingNotes" aria-label="drafting notes">
+        <div class="card-bar">
+          <h2 class="card-title">drafting notes</h2>
+        </div>
+        <div id="draftingNotesBody"></div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Bottom full-width schematic legend -->
+  <section class="legend-card" aria-label="schematic legend">
+    <div class="card-bar">
+      <h2 class="card-title">schematic legend</h2>
+    </div>
+    <div class="legend-grid">
+      <div class="legend-item">
+        <svg viewBox="0 0 30 14"><rect x="1" y="2" width="28" height="10" fill="#dfd3c4" stroke="#756456" stroke-width="0.9"/></svg>
+        <span>solid stone wall (0.60 m)</span>
+      </div>
+      <div class="legend-item">
+        <svg viewBox="0 0 30 14"><rect x="1" y="4.5" width="28" height="5" fill="#ece3d7" stroke="#7c6b5d" stroke-width="0.8"/></svg>
+        <span>interior partition (0.15 m)</span>
+      </div>
+      <div class="legend-item">
+        <svg viewBox="0 0 30 14"><line x1="3" y1="7" x2="27" y2="7" stroke="#756456" stroke-width="0.9"/><rect x="1.5" y="5.5" width="3" height="3" fill="#fcf9f3" stroke="#756456" stroke-width="0.7"/><rect x="25.5" y="5.5" width="3" height="3" fill="#fcf9f3" stroke="#756456" stroke-width="0.7"/></svg>
+        <span>thin balustrade / railing</span>
+      </div>
+      <div class="legend-item">
+        <svg viewBox="0 0 30 14"><rect x="2" y="2" width="26" height="10" fill="#e8d5d0" stroke="#b58c84" stroke-width="0.9" stroke-dasharray="2.5 1.8"/></svg>
+        <span>chimney / flue chase</span>
+      </div>
+      <div class="legend-item">
+        <svg viewBox="0 0 30 14"><line x1="3" y1="12" x2="3" y2="2" stroke="#756456" stroke-width="1"/><path d="M3 2 A10 10 0 0 1 13 12" fill="none" stroke="#857567" stroke-width="0.75" stroke-dasharray="2 1.6"/><line x1="16" y1="11" x2="28" y2="11" stroke="#857567" stroke-width="0.75" stroke-dasharray="2.5 1.8"/></svg>
+        <span>door swing / overhead flight</span>
+      </div>
+      <div class="legend-item">
+        <svg viewBox="0 0 30 14"><line x1="1" y1="7" x2="29" y2="7" stroke="#b6986a" stroke-width="1" stroke-dasharray="4 2.5"/></svg>
+        <span>roof ridge / facade guide</span>
+      </div>
+      <div class="legend-item">
+        <svg viewBox="0 0 30 14"><rect x="2" y="3.5" width="26" height="7" fill="#d5dfe4" stroke="#756456" stroke-width="0.8"/><line x1="2" y1="7" x2="28" y2="7" stroke="#756456" stroke-width="0.7"/></svg>
+        <span>casement window / glazing</span>
+      </div>
+      <div class="legend-item">
+        <svg viewBox="0 0 30 14"><circle cx="4" cy="7" r="1.6" fill="#5a4b3f"/><line x1="5" y1="7" x2="24" y2="7" stroke="#5a4b3f" stroke-width="0.9"/><polyline points="20,4 25,7 20,10" fill="none" stroke="#5a4b3f" stroke-width="0.9"/></svg>
+        <span>stair flow (up ↑ / dn ↓)</span>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  const NS = "http://www.w3.org/2000/svg";
+
+  const INFO = {
+    "gf-kitchen": {
+      badge: "ground floor",
+      badgeCls: "ground",
+      title: "kitchen & dining",
+      dims: "4.20 m × 4.60 m · ~19.3 m² (~13.8' × 15.1' · ~208 sq ft)",
+      copy: "north-west kitchen and dining room featuring a farmhouse sink beneath the west window, a north counter with 4-burner hob, an inward-opening garden door, and a compact rectangular 4-chair table.",
+      bullets: [
+        "openings: west sink window (1.40 m), north garden door (0.90 m), east hall door (0.90 m), south cased doorway.",
+        "alignment: sits beneath the upstairs bedroom ; overhead range duct runs quietly along the north wall to the east rear flue.",
+        "key features: farmhouse sink under west window, north hob, and compact 4-chair table."
+      ]
+    },
+    "gf-wc": {
+      badge: "ground floor",
+      badgeCls: "ground",
+      title: "wc",
+      dims: "1.60 m × 2.20 m · ~3.5 m² (~5.2' × 7.2' · ~38 sq ft)",
+      copy: "compact downstairs cloakroom neatly tucked beneath the north half of the upstairs window-seat alcove, keeping the rear passage clear.",
+      bullets: [
+        "openings: single inward door on south wall (0.75 m leaf, clear of basin and toilet).",
+        "alignment: exterior north stone wall remains solid behind the toilet.",
+        "key features: keeps the downstairs circulation band open from kitchen to stairs."
+      ]
+    },
+    "gf-sitting": {
+      badge: "ground floor",
+      badgeCls: "ground",
+      title: "sitting room",
+      dims: "4.80 m × 3.20 m · ~15.4 m² (~15.7' × 10.5' · ~166 sq ft)",
+      copy: "holds the cast-iron wood-burning stove on a flush stone hearth against the west chimney stack, tall bookcase along the north wall, pale dusty-rose rug, plump armchair, and side table with lamp.",
+      bullets: [
+        "openings: shuttered south front window (1.30 m), cased east archway (1.00 m), north cased doorway.",
+        "alignment: west chimney stack (x = 0.60..1.20 m) rises straight through the upstairs bathroom to the left roof cap.",
+        "key features: wood-burning stove, tall bookcase, plump armchair, and side lamp."
+      ]
+    },
+    "gf-mudroom": {
+      badge: "ground floor",
+      badgeCls: "ground",
+      title: "entrance / mudroom",
+      dims: "~19.5 m² incl. rear passage (~210 sq ft)",
+      copy: "arched front door opens inward directly into a calm entrance hall with a wooden bench and boots tucked beneath the plastered west stair spandrel — leaving the east stair flight completely unobstructed.",
+      bullets: [
+        "openings: full 1.60 m arched front door on south wall, cased archway west to sitting room.",
+        "alignment: front door centres on x = 6.80 m directly beneath the upstairs sewing room window.",
+        "key features: north-wall wooden bench, boots, and exterior hanging lantern."
+      ]
+    },
+    "up-bedroom": {
+      badge: "upstairs",
+      badgeCls: "upstairs",
+      title: "bedroom",
+      dims: "3.80 m × 5.20 m · ~19.8 m² (~12.5' × 17.1' · ~213 sq ft)",
+      copy: "north-west bedroom where the iron double bed headboard rests on the south wall, the west eaves casement sits to the right under gently sloping rafters, and the nightstand with flowers sits on the east side.",
+      bullets: [
+        "openings: west eaves window (1.40 m), single inward east door (0.85 m) off the central landing.",
+        "alignment: sits cleanly above the kitchen & dining room with identical outer stone walls.",
+        "key features: south headboard, east nightstand, dusty-rose throw, and west sloped rafters."
+      ]
+    },
+    "up-landing": {
+      badge: "upstairs",
+      badgeCls: "upstairs",
+      title: "window seat & landing",
+      dims: "~15.8 m² alcove + landing (~170 sq ft)",
+      copy: "the west stair flight exits completely unobstructed south onto the central landing (zero blocking rail or post), leading straight north to the deeply splayed arched window seat overlooking the mountains.",
+      bullets: [
+        "openings: deeply splayed north arched window (1.40 m outer widening to 1.90 m inner).",
+        "alignment: sits above the ground-floor wc & rear passage; shares the exact 3.00 × 3.40 m stair shaft.",
+        "key features: cushioned window bench, soft runner, and deep chamfered stone jambs."
+      ]
+    },
+    "up-bathroom": {
+      badge: "upstairs",
+      badgeCls: "upstairs",
+      title: "bathroom",
+      dims: "4.80 m × 2.60 m · ~12.5 m² (~15.7' × 8.5' · ~134 sq ft)",
+      copy: "compact south-west bathroom allowing a generous bedroom above the kitchen. holds a bathtub clear of the west chimney breast, pedestal sink centred under the left upper window, and toilet in the south-east corner.",
+      bullets: [
+        "openings: shuttered left south window (1.30 m), single inward north door (0.75 m).",
+        "alignment: sink centres directly on x = 3.75 m beneath the upstairs left facade window.",
+        "key features: west chimney breast aligned vertically with the sitting room stove below."
+      ]
+    },
+    "up-sewing": {
+      badge: "upstairs",
+      badgeCls: "upstairs",
+      title: "sewing room",
+      dims: "4.00 m × 2.60 m · ~10.4 m² (~13.1' × 8.5' · ~112 sq ft)",
+      copy: "quiet sunlit room overlooking the village lane with sewing desk and machine beneath the right gable window, chair, dress form, and woven fabric basket along the east wall.",
+      bullets: [
+        "openings: shuttered right south window (1.30 m), single inward north door (0.80 m).",
+        "alignment: window centres on x = 6.80 m directly above the arched front door.",
+        "key features: sewing desk beneath gable window, dress form, and fabric basket."
+      ]
+    },
+    "stairs": {
+      badge: "vertical anchor",
+      badgeCls: "anchor",
+      title: "u-shaped winder staircase",
+      dims: "3.00 m × 3.40 m shaft (~9.8' × 11.2') · 17 risers",
+      copy: "identical shaft footprint on both storeys (~2.75 m floor-to-floor, ~16.2 cm rise). east flight ascends on ground floor; west flight exits completely open south onto the upstairs landing.",
+      bullets: [
+        "east flight: 6 straight treads rising north to 5 radiating north winders.",
+        "west flight: dashed overhead on ground floor above a plain plastered spandrel wall.",
+        "balustrade: thin railing + square newels only along west drop edge and east south edge."
+      ]
+    },
+    "flue-west": {
+      badge: "vertical anchor",
+      badgeCls: "anchor",
+      title: "west chimney stack (stove)",
+      dims: "0.60 m × 1.20 m breast · x = 0.60..1.20 m",
+      copy: "primary masonry chimney rising cleanly along the west stone wall from the sitting-room wood-burning stove straight past the upstairs bathroom to the left roof cap.",
+      bullets: [
+        "ground floor: serves the cast-iron stove hearth in the sitting room.",
+        "upstairs: passes vertically as a clean plastered masonry breast beside the bathtub.",
+        "elevation: aligned directly with the left stone chimney cap (x = 0.90 m centre)."
+      ]
+    },
+    "flue-east": {
+      badge: "vertical anchor",
+      badgeCls: "anchor",
+      title: "east rear chimney flue (range)",
+      dims: "0.75 m × 0.40 m chase · centre x = 8.28 m",
+      copy: "smaller rear stone chimney embedded cleanly inside the thick north wall behind the stair winders, tied via a subtle overhead attic duct from the north-wall kitchen hob.",
+      bullets: [
+        "ground floor: whisper-light dashed duct links the 4-burner hob to the rear flue.",
+        "upstairs: stays encased within the 0.60 m north wall so stair winders keep full width.",
+        "elevation: rises as the smaller right-east chimney above the rear roof slope."
+      ]
+    },
+    "elev-door": {
+      badge: "facade anchor",
+      badgeCls: "anchor",
+      title: "arched front door",
+      dims: "1.60 m wide × 1.80 m high (x = 6.00..7.60 m)",
+      copy: "off-centre arched timber entrance door bearing a quiet wreath, flanked left by a wrought-iron lantern and aligned directly beneath the right upstairs casement window.",
+      bullets: [
+        "centreline x = 6.80 m projects directly down through both floor plans.",
+        "full 1.60 m door leaf swings inward north-east clear of the sitting room arch.",
+        "off-centre south facade entry beneath the right gable window."
+      ]
+    },
+    "elev-upper-win": {
+      badge: "facade anchor",
+      badgeCls: "anchor",
+      title: "upstairs shuttered casements",
+      dims: "each 1.30 m × 1.00 m (~4.3' × 3.3')",
+      copy: "paired multi-pane casement windows flanking the faint central sgraffito rosette, finished with plank shutter ticks and snow-topped flower boxes.",
+      bullets: [
+        "left window (x = 3.10..4.40 m): lights the upstairs bathroom pedestal sink.",
+        "right window (x = 6.10..7.40 m): lights the sewing desk directly above the front door.",
+        "centreline datums align cleanly at x = 3.75 m and x = 6.80 m."
+      ]
+    },
+    "elev-ground-win": {
+      badge: "facade anchor",
+      badgeCls: "anchor",
+      title: "ground floor shuttered casement",
+      dims: "1.30 m × 1.00 m (~4.3' × 3.3')",
+      copy: "left front shuttered window illuminating the sitting room armchair and bookcase beside the west stone corner quoins.",
+      bullets: [
+        "opening spans x = 1.60..2.90 m (centreline x = 2.25 m).",
+        "sits over the low stone plinth beside the exterior wooden bench.",
+        "aligned at x = 2.25 m on the south street facade."
+      ]
+    }
+  };
+
+  /* drafting notes & working assumptions (shown below inspector; no footer line) */
+  const NOTES = {
+    badge: "observational study",
+    summary: "this schematic is an observational study of the home; the overall scale and internal dimensions are proportional assumptions rather than surveyed measurements.",
+    heading: "working assumptions",
+    bullets: [
+      "outer footprint: 10.00 m × 9.00 m (~32.8' × 29.5') in swiss metric units.",
+      "walls: 0.60 m (~23.6\") engadin stone outer walls; 0.15 m (~6\") interior partitions.",
+      "storeys & stairs: ~2.75 m (~9.0') floor-to-floor height; 17-riser u-shaped winder staircase (~16.2 cm rise) with unobstructed upstairs landing.",
+      "chimneys & flues: west masonry stove stack and north-east rear range flue embedded within the north stone wall."
+    ]
+  };
+
+  function el(tag, attrs = {}, parent = null) {
+    const n = document.createElementNS(NS, tag);
+    for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+    if (parent) parent.appendChild(n);
+    return n;
+  }
+
+  function txt(parent, x, y, str, attrs = {}) {
+    const t = el("text", Object.assign({
+      x, y,
+      "font-family": "'Lora', Georgia, serif",
+      "font-size": 0.25,
+      fill: "#5a4b3f",
+      "text-anchor": "middle"
+    }, attrs), parent);
+    t.textContent = str;
+    return t;
+  }
+
+  function buildElevationSVG() {
+    const svg = el("svg", {
+      viewBox: "-1.6 -0.35 14.0 8.15",
+      preserveAspectRatio: "xMidYMid meet",
+      class: "elev-svg",
+      xmlns: NS,
+      role: "img",
+      "aria-label": "south facade elevation alignment reference"
+    });
+
+    // Left chimney (west stack x = 0.60..1.25)
+    el("rect", { x: 0.60, y: 0.90, width: 0.65, height: 1.40, fill: "#dfd3c4", stroke: "#756456", "stroke-width": 0.032, class: "room-hit", "data-room": "flue-west" }, svg);
+    el("rect", { x: 0.52, y: 0.80, width: 0.81, height: 0.14, fill: "#ece3d7", stroke: "#756456", "stroke-width": 0.028 }, svg);
+
+    // Smaller right-east rear chimney (x = 7.90..8.65)
+    el("rect", { x: 7.90, y: 1.15, width: 0.75, height: 1.15, fill: "#dfd3c4", stroke: "#756456", "stroke-width": 0.028, class: "room-hit", "data-room": "flue-east" }, svg);
+    el("rect", { x: 7.82, y: 1.06, width: 0.91, height: 0.12, fill: "#ece3d7", stroke: "#756456", "stroke-width": 0.026 }, svg);
+
+    // Plaster gable body
+    el("polygon", {
+      points: "0,2.60 5,0.65 10,2.60 10,6.20 0,6.20",
+      fill: "#f5efe6", stroke: "#756456", "stroke-width": 0.038
+    }, svg);
+
+    // Soft stone plinth
+    el("rect", { x: 0, y: 5.55, width: 10, height: 0.65, fill: "#e3d8c9", stroke: "#756456", "stroke-width": 0.028 }, svg);
+
+    // Faint left corner quoins
+    const qg = el("g", { fill: "none", stroke: "#cbbba9", "stroke-width": 0.024 }, svg);
+    [2.78, 3.22, 3.66, 4.10, 4.54, 4.98].forEach((qy) => {
+      el("rect", { x: 0.06, y: qy, width: 0.68, height: 0.30 }, qg);
+    });
+
+    // Snow-covered pitched gable & subtle fascia
+    el("polygon", {
+      points: "-0.35,2.74 5,0.52 10.35,2.74 10.28,2.88 5,0.72 -0.28,2.88",
+      fill: "#fdfbf7", stroke: "#756456", "stroke-width": 0.036
+    }, svg);
+    el("polygon", {
+      points: "-0.28,2.88 5,0.72 10.28,2.88 10.20,2.98 5,0.84 -0.20,2.98",
+      fill: "#d7c7b5", stroke: "#756456", "stroke-width": 0.024
+    }, svg);
+
+    // Small dark attic vent under peak
+    el("rect", { x: 4.82, y: 1.45, width: 0.36, height: 0.40, fill: "#7a6a5c", stroke: "#5a4b3f", "stroke-width": 0.024 }, svg);
+
+    // Whisper-light central sgraffito rosette
+    const rg = el("g", { transform: "translate(5, 3.25)", fill: "none", stroke: "#cbbba9", "stroke-width": 0.024 }, svg);
+    el("rect", { x: -0.36, y: -0.44, width: 0.72, height: 0.88 }, rg);
+    el("circle", { cx: 0, cy: 0, r: 0.24 }, rg);
+    el("path", { d: "M0,-0.32 V0.32 M-0.32,0 H0.32 M-0.22,-0.22 L0.22,0.22 M0.22,-0.22 L-0.22,0.22" }, rg);
+
+    // Shuttered casement windows helper
+    function elevWin(x, y, w, h, key) {
+      const sh = 0.28;
+      el("rect", { x: x - sh, y, width: sh, height: h, fill: "#eae0d3", stroke: "#756456", "stroke-width": 0.024 }, svg);
+      el("rect", { x: x + w, y, width: sh, height: h, fill: "#eae0d3", stroke: "#756456", "stroke-width": 0.024 }, svg);
+      el("rect", { x, y, width: w, height: h, fill: "#d5dfe4", stroke: "#756456", "stroke-width": 0.03, class: "room-hit", "data-room": key }, svg);
+      el("line", { x1: x + w / 2, y1: y, x2: x + w / 2, y2: y + h, stroke: "#756456", "stroke-width": 0.024 }, svg);
+      el("line", { x1: x, y1: y + h / 2, x2: x + w, y2: y + h / 2, stroke: "#756456", "stroke-width": 0.024 }, svg);
+      // flower box
+      el("rect", { x: x - 0.05, y: y + h, width: w + 0.10, height: 0.15, fill: "#d7c7b5", stroke: "#756456", "stroke-width": 0.024 }, svg);
+      el("line", { x1: x - 0.04, y1: y + h, x2: x + w + 0.04, y2: y + h, stroke: "#fdfbf7", "stroke-width": 0.05 }, svg);
+    }
+
+    elevWin(3.10, 2.75, 1.30, 1.00, "elev-upper-win");
+    elevWin(6.10, 2.75, 1.30, 1.00, "elev-upper-win");
+    elevWin(1.60, 4.45, 1.30, 1.00, "elev-ground-win");
+
+    // Wooden bench (x = 3.40..4.90, y = 5.65..6.20)
+    el("rect", { x: 3.40, y: 5.65, width: 1.50, height: 0.12, fill: "#dfd0be", stroke: "#756456", "stroke-width": 0.024 }, svg);
+    el("line", { x1: 3.55, y1: 5.77, x2: 3.55, y2: 6.20, stroke: "#756456", "stroke-width": 0.028 }, svg);
+    el("line", { x1: 4.75, y1: 5.77, x2: 4.75, y2: 6.20, stroke: "#756456", "stroke-width": 0.028 }, svg);
+
+    // Tiny hanging lantern
+    el("line", { x1: 5.58, y1: 4.52, x2: 5.58, y2: 4.66, stroke: "#756456", "stroke-width": 0.022 }, svg);
+    el("rect", { x: 5.49, y: 4.66, width: 0.18, height: 0.28, fill: "#f2e1c8", stroke: "#756456", "stroke-width": 0.022 }, svg);
+
+    // Arched soft-timber front door (x = 6.00..7.60, y = 4.40..6.20)
+    el("path", {
+      d: "M6.00,6.20 L6.00,4.82 A0.80,0.42 0 0 1 7.60,4.82 L7.60,6.20 Z",
+      fill: "#d4bea7", stroke: "#756456", "stroke-width": 0.032,
+      class: "room-hit", "data-room": "elev-door"
+    }, svg);
+    [6.40, 6.80, 7.20].forEach((dx) => {
+      el("line", { x1: dx, y1: 4.52, x2: dx, y2: 6.20, stroke: "#9c856f", "stroke-width": 0.02, "pointer-events": "none" }, svg);
+    });
+    el("circle", { cx: 6.80, cy: 5.18, r: 0.22, fill: "none", stroke: "#85917a", "stroke-width": 0.065, "pointer-events": "none" }, svg);
+
+    // Ground line
+    el("line", { x1: -1.2, y1: 6.20, x2: 11.2, y2: 6.20, stroke: "#756456", "stroke-width": 0.038 }, svg);
+
+    // Left grade & right stacked storey labels
+    txt(svg, -1.30, 6.18, "grade", { "font-family": "'Inconsolata', Consolas, monospace", "font-size": 0.22, fill: "#857567", "text-anchor": "end" });
+    txt(svg, 10.35, 3.30, "upstairs", { "font-family": "'Lora', Georgia, serif", "font-size": 0.25, fill: "#857567", "text-anchor": "start" });
+    txt(svg, 10.35, 5.30, "ground", { "font-family": "'Lora', Georgia, serif", "font-size": 0.25, fill: "#857567", "text-anchor": "start" });
+
+    // Amber dashed alignment guides & callouts
+    const gg = el("g", { class: "layer-guides", "pointer-events": "none" }, svg);
+    const guides = [
+      [0.90, "west flue (0.9 m)"],
+      [2.25, "gf win (2.3 m)"],
+      [3.75, "uf win (3.8 m)"],
+      [5.00, "ridge (5.0 m)"],
+      [6.80, "door / uf win (6.8 m)"],
+      [8.28, "east flue (8.3 m)"]
+    ];
+    guides.forEach(([gx, label]) => {
+      el("line", {
+        x1: gx, y1: gx === 5.00 ? 0.55 : 1.00, x2: gx, y2: 6.50,
+        stroke: "#b6986a", "stroke-width": 0.028, "stroke-dasharray": "0.16 0.12"
+      }, gg);
+      txt(gg, gx, 6.72, label, {
+        "font-family": "'Inconsolata', Consolas, monospace",
+        "font-size": 0.19, fill: "#8c744f"
+      });
+    });
+
+    return svg;
+  }
+
+  function doorSwing(parent, hx, hy, r, dir) {
+    let lx = hx, ly = hy, ax = hx, ay = hy, sw = 1;
+    if (dir === "S-from-W") { lx = hx; ly = hy + r; ax = hx + r; ay = hy; sw = 0; }
+    else if (dir === "N-from-W") { lx = hx; ly = hy - r; ax = hx + r; ay = hy; sw = 1; }
+    else if (dir === "W-from-N") { lx = hx - r; ly = hy; ax = hx; ay = hy + r; sw = 1; }
+    else if (dir === "E-from-S") { lx = hx + r; ly = hy; ax = hx; ay = hy - r; sw = 1; }
+    else if (dir === "N-from-W-in") { lx = hx; ly = hy - r; ax = hx + r; ay = hy; sw = 1; }
+    el("line", { x1: hx, y1: hy, x2: lx, y2: ly, stroke: "#6f5f52", "stroke-width": 0.042 }, parent);
+    el("path", {
+      d: `M${lx},${ly} A${r},${r} 0 0 ${sw} ${ax},${ay}`,
+      fill: "none", stroke: "#857567", "stroke-width": 0.026, "stroke-dasharray": "0.12 0.10"
+    }, parent);
+  }
+
+  function drawStair(parent, floor, prefix) {
+    const sg = el("g", { class: "room-hit", "data-room": "stairs" }, parent);
+    el("rect", { x: 6.40, y: 0.60, width: 3.00, height: 3.40, fill: "#f7f1e7", stroke: "#756456", "stroke-width": 0.03 }, sg);
+    // Centre dividing stringer
+    el("line", { x1: 7.90, y1: 2.10, x2: 7.90, y2: 4.00, stroke: "#756456", "stroke-width": 0.048 }, sg);
+
+    // 6 straight steps on east flight
+    const ys = [2.10, 2.416, 2.733, 3.05, 3.366, 3.683, 4.00];
+    ys.forEach((y, i) => {
+      const dash = floor === "upper" && i < 4;
+      el("line", {
+        x1: 7.90, y1: y, x2: 9.40, y2: y,
+        stroke: dash ? "#9e8e80" : "#7c6b5d",
+        "stroke-width": 0.028,
+        "stroke-dasharray": dash ? "0.10 0.08" : "none"
+      }, sg);
+    });
+
+    // 5 radiating winders around north turn
+    [[9.40, 1.35], [8.65, 0.60], [7.15, 0.60], [6.40, 1.35]].forEach(([wx, wy]) => {
+      el("line", {
+        x1: 7.90, y1: 2.10, x2: wx, y2: wy,
+        stroke: floor === "ground" ? "#9e8e80" : "#7c6b5d",
+        "stroke-width": 0.028,
+        "stroke-dasharray": floor === "ground" ? "0.10 0.08" : "none"
+      }, sg);
+    });
+
+    // 6 straight steps on west flight
+    ys.forEach((y) => {
+      el("line", {
+        x1: 6.40, y1: y, x2: 7.90, y2: y,
+        stroke: floor === "ground" ? "#9e8e80" : "#7c6b5d",
+        "stroke-width": 0.028,
+        "stroke-dasharray": floor === "ground" ? "0.10 0.08" : "none"
+      }, sg);
+    });
+
+    // Plain plastered spandrel under west flight on ground floor
+    if (floor === "ground") {
+      el("rect", {
+        x: 6.40, y: 2.10, width: 1.50, height: 1.90,
+        fill: "#f1e9dd", "fill-opacity": 0.72, stroke: "#b8a99a", "stroke-width": 0.022
+      }, sg);
+    }
+
+    // Diagonal break line clear of winders
+    el("line", { x1: 7.90, y1: 2.84, x2: 9.40, y2: 2.52, stroke: "#6f5f52", "stroke-width": 0.036 }, sg);
+
+    // Upstairs thin balustrade + newels (west drop + east south drop ONLY — west exit OPEN!)
+    if (floor === "upper") {
+      el("line", { x1: 6.40, y1: 0.60, x2: 6.40, y2: 4.00, stroke: "#756456", "stroke-width": 0.045 }, sg);
+      el("line", { x1: 7.90, y1: 4.00, x2: 9.40, y2: 4.00, stroke: "#756456", "stroke-width": 0.045 }, sg);
+      [[6.40, 4.00], [7.90, 4.00], [9.33, 4.00]].forEach(([nx, ny]) => {
+        el("rect", { x: nx - 0.07, y: ny - 0.07, width: 0.14, height: 0.14, fill: "#fcf9f3", stroke: "#756456", "stroke-width": 0.03 }, sg);
+      });
+    }
+
+    // Flow arrow
+    const fg = el("g", { class: "layer-flow", "pointer-events": "none" }, parent);
+    const aid = `${prefix}-arr`;
+    if (floor === "ground") {
+      el("path", {
+        d: "M8.65,3.92 L8.65,1.45 Q8.65,1.02 7.90,1.02 Q7.15,1.02 7.15,1.65",
+        fill: "none", stroke: "#5a4b3f", "stroke-width": 0.036, "marker-end": `url(#${aid})`
+      }, fg);
+      txt(fg, 8.65, 4.28, "up ↑", { "font-family": "'Inconsolata', Consolas, monospace", "font-size": 0.21, "font-weight": "bold" });
+    } else {
+      el("path", {
+        d: "M7.15,3.92 L7.15,1.45 Q7.15,1.02 7.90,1.02 Q8.65,1.02 8.65,2.05",
+        fill: "none", stroke: "#5a4b3f", "stroke-width": 0.036, "marker-end": `url(#${aid})`
+      }, fg);
+      txt(fg, 7.15, 4.28, "dn ↓", { "font-family": "'Inconsolata', Consolas, monospace", "font-size": 0.21, "font-weight": "bold" });
+    }
+  }
+
+  function buildFloorSVG(floor, prefix, isOverlayTop = false) {
+    const svg = el("svg", {
+      viewBox: "-1.0 -1.05 11.75 10.95",
+      preserveAspectRatio: "xMidYMid meet",
+      class: "plan-svg",
+      xmlns: NS,
+      role: "img",
+      "aria-label": `${floor} floor schematic plan`
+    });
+
+    const defs = el("defs", {}, svg);
+    const mk = el("marker", {
+      id: `${prefix}-arr`, viewBox: "0 0 8 8", refX: 6, refY: 4,
+      markerWidth: 4.5, markerHeight: 4.5, orient: "auto-start-reverse"
+    }, defs);
+    el("path", { d: "M1,1 L7,4 L1,7 Z", fill: "#5a4b3f" }, mk);
+
+    // Coordinate grid + whisper-light LEFT and TOP ruler ticks ONLY
+    const gg = el("g", { class: "layer-grid", "pointer-events": "none" }, svg);
+    for (let x = 0; x <= 10; x++) {
+      el("line", { x1: x, y1: 0, x2: x, y2: 9, stroke: "#eae1d5", "stroke-width": 0.015 }, gg);
+      if (x % 2 === 0) txt(gg, x, -0.22, `${x}`, { "font-family": "'Inconsolata', Consolas, monospace", "font-size": 0.17, fill: "#958577" });
+    }
+    for (let y = 0; y <= 9; y++) {
+      el("line", { x1: 0, y1: y, x2: 10, y2: y, stroke: "#eae1d5", "stroke-width": 0.015 }, gg);
+      if (y % 2 === 0 || y === 9) txt(gg, -0.26, y + 0.06, `${y}`, { "font-family": "'Inconsolata', Consolas, monospace", "font-size": 0.17, fill: "#958577", "text-anchor": "end" });
+    }
+    txt(gg, 5, -0.58, "north — garden & mountains", { "font-family": "'Inconsolata', Consolas, monospace", "font-size": 0.16, fill: "#99887a" });
+    txt(gg, 5, 9.62, "south — village lane & entrance", { "font-family": "'Inconsolata', Consolas, monospace", "font-size": 0.16, fill: "#99887a" });
+
+    // Facade guides
+    const fg = el("g", { class: "layer-guides", "pointer-events": "none" }, svg);
+    [0.90, 2.25, 3.75, 5.00, 6.80, 8.28].forEach((gx) => {
+      el("line", {
+        x1: gx, y1: gx === 5.00 ? -0.35 : -0.05, x2: gx, y2: gx === 5.00 ? 9.35 : 9.05,
+        stroke: "#b6986a", "stroke-width": gx === 5.00 ? 0.026 : 0.02,
+        "stroke-dasharray": "0.18 0.13", "stroke-opacity": 0.72
+      }, fg);
+    });
+
+    // Clickable floor interior zones
+    const interiorFill = isOverlayTop ? "transparent" : "#fcf9f3";
+    el("rect", { x: 0.60, y: 0.60, width: 8.80, height: 7.80, fill: interiorFill, "pointer-events": "none" }, svg);
+
+    const zones = floor === "ground" ? [
+      { id: "gf-kitchen", x: 0.60, y: 0.60, w: 4.20, h: 4.60 },
+      { id: "gf-wc", x: 4.80, y: 0.60, w: 1.60, h: 2.20 },
+      { id: "gf-sitting", x: 0.60, y: 5.20, w: 4.80, h: 3.20 },
+      { id: "gf-mudroom", x: 5.40, y: 4.00, w: 4.00, h: 4.40 },
+      { id: "gf-mudroom", x: 4.80, y: 2.80, w: 1.60, h: 1.20 }
+    ] : [
+      { id: "up-bedroom", x: 0.60, y: 0.60, w: 3.80, h: 5.20 },
+      { id: "up-landing", x: 4.40, y: 0.60, w: 2.00, h: 3.40 },
+      { id: "up-landing", x: 4.40, y: 4.00, w: 5.00, h: 1.80 },
+      { id: "up-bathroom", x: 0.60, y: 5.80, w: 4.80, h: 2.60 },
+      { id: "up-sewing", x: 5.40, y: 5.80, w: 4.00, h: 2.60 }
+    ];
+    zones.forEach((z) => {
+      el("rect", { x: z.x, y: z.y, width: z.w, height: z.h, fill: "transparent", class: "room-hit", "data-room": z.id }, svg);
+    });
+
+    // Flat pale warm taupe exterior masonry walls (0.60 m, NO diagonal hatching!)
+    el("path", {
+      d: "M0,0 H10 V9 H0 Z M0.60,0.60 V8.40 H9.40 V0.60 Z",
+      fill: "#dfd3c4", "fill-rule": "evenodd",
+      stroke: "#756456", "stroke-width": 0.04
+    }, svg);
+
+    // Interior partitions (0.15 m)
+    const parts = floor === "ground" ? [
+      [4.725, 0.60, 0.15, 2.75], [4.725, 4.25, 0.15, 0.95],
+      [0.60, 5.125, 2.80, 0.15], [4.35, 5.125, 1.05, 0.15],
+      [6.325, 0.60, 0.15, 2.20], [4.80, 2.725, 0.30, 0.15], [5.85, 2.725, 0.55, 0.15],
+      [5.325, 5.20, 0.15, 0.55], [5.325, 6.75, 0.15, 1.65]
+    ] : [
+      [4.325, 0.60, 0.15, 3.85], [4.325, 5.30, 0.15, 0.50],
+      [0.60, 5.725, 3.85, 0.15], [5.20, 5.725, 0.60, 0.15],
+      [5.325, 5.80, 0.15, 2.60], [6.60, 5.725, 2.80, 0.15]
+    ];
+    parts.forEach(([x, y, w, h]) => {
+      el("rect", { x, y, width: w, height: h, fill: "#ece3d7", stroke: "#7c6b5d", "stroke-width": 0.03 }, svg);
+    });
+
+    // Chimney flues & ridge
+    const flg = el("g", { class: "layer-flues" }, svg);
+    el("rect", {
+      x: 0.60, y: 6.60, width: 0.60, height: 1.20,
+      fill: "#e8d5d0", stroke: "#b58c84", "stroke-width": 0.03, "stroke-dasharray": "0.10 0.07",
+      class: "room-hit", "data-room": "flue-west"
+    }, flg);
+    el("circle", { cx: 0.90, cy: 7.20, r: 0.14, fill: "#fcf9f3", stroke: "#b58c84", "stroke-width": 0.024, "pointer-events": "none" }, flg);
+
+    el("rect", {
+      x: 7.90, y: 0.12, width: 0.75, height: 0.40,
+      fill: "#e8d5d0", stroke: "#b58c84", "stroke-width": 0.028, "stroke-dasharray": "0.09 0.06",
+      class: "room-hit", "data-room": "flue-east"
+    }, flg);
+    el("circle", { cx: 8.28, cy: 0.32, r: 0.12, fill: "#fcf9f3", stroke: "#b58c84", "stroke-width": 0.022, "pointer-events": "none" }, flg);
+
+    if (floor === "ground") {
+      el("polyline", {
+        points: "3.95,0.95 3.95,0.34 8.16,0.32",
+        fill: "none", stroke: "#c3a098", "stroke-width": 0.025, "stroke-dasharray": "0.14 0.10",
+        "pointer-events": "none"
+      }, flg);
+    }
+
+    // Windows & exterior doors
+    if (floor === "ground") {
+      // West sink window
+      el("rect", { x: 0, y: 2.15, width: 0.60, height: 1.40, fill: "#d5dfe4", stroke: "#756456", "stroke-width": 0.03 }, svg);
+      el("line", { x1: 0.30, y1: 2.15, x2: 0.30, y2: 3.55, stroke: "#756456", "stroke-width": 0.022 }, svg);
+      // South left window
+      el("rect", { x: 1.60, y: 8.40, width: 1.30, height: 0.60, fill: "#d5dfe4", stroke: "#756456", "stroke-width": 0.03 }, svg);
+      el("line", { x1: 1.60, y1: 8.70, x2: 2.90, y2: 8.70, stroke: "#756456", "stroke-width": 0.022 }, svg);
+      // North garden door opening
+      el("rect", { x: 2.10, y: 0, width: 0.90, height: 0.60, fill: "#fcf9f3", stroke: "#756456", "stroke-width": 0.03 }, svg);
+      // South arched front door (full 1.60 m)
+      el("rect", { x: 6.00, y: 8.40, width: 1.60, height: 0.60, fill: "#fcf9f3", stroke: "#756456", "stroke-width": 0.03, class: "room-hit", "data-room": "elev-door" }, svg);
+    } else {
+      // West eaves window
+      el("rect", { x: 0, y: 2.40, width: 0.60, height: 1.40, fill: "#d5dfe4", stroke: "#756456", "stroke-width": 0.03 }, svg);
+      el("line", { x1: 0.30, y1: 2.40, x2: 0.30, y2: 3.80, stroke: "#756456", "stroke-width": 0.022 }, svg);
+      // Splayed north window seat
+      el("polygon", { points: "4.70,0 6.10,0 6.35,0.60 4.45,0.60", fill: "#d5dfe4", stroke: "#756456", "stroke-width": 0.03 }, svg);
+      el("line", { x1: 4.70, y1: 0.22, x2: 6.10, y2: 0.22, stroke: "#756456", "stroke-width": 0.022 }, svg);
+      // South left (bathroom) & right (sewing) windows
+      el("rect", { x: 3.10, y: 8.40, width: 1.30, height: 0.60, fill: "#d5dfe4", stroke: "#756456", "stroke-width": 0.03 }, svg);
+      el("line", { x1: 3.10, y1: 8.70, x2: 4.40, y2: 8.70, stroke: "#756456", "stroke-width": 0.022 }, svg);
+      el("rect", { x: 6.10, y: 8.40, width: 1.30, height: 0.60, fill: "#d5dfe4", stroke: "#756456", "stroke-width": 0.03 }, svg);
+      el("line", { x1: 6.10, y1: 8.70, x2: 7.40, y2: 8.70, stroke: "#756456", "stroke-width": 0.022 }, svg);
+    }
+
+    // Staircase
+    drawStair(svg, floor, prefix);
+
+    // Door swings & cased openings
+    const dwg = el("g", { class: "layer-flow", "pointer-events": "none" }, svg);
+    if (floor === "ground") {
+      doorSwing(dwg, 2.10, 0.60, 0.90, "S-from-W");
+      doorSwing(dwg, 6.00, 8.40, 1.60, "N-from-W");
+      doorSwing(dwg, 4.80, 3.35, 0.90, "W-from-N");
+      doorSwing(dwg, 5.10, 2.80, 0.75, "N-from-W-in");
+      // cased jamb ticks
+      el("line", { x1: 3.40, y1: 5.20, x2: 4.35, y2: 5.20, stroke: "#b8a99a", "stroke-width": 0.024, "stroke-dasharray": "0.10 0.08" }, dwg);
+      el("line", { x1: 5.40, y1: 5.75, x2: 5.40, y2: 6.75, stroke: "#b8a99a", "stroke-width": 0.024, "stroke-dasharray": "0.10 0.08" }, dwg);
+    } else {
+      doorSwing(dwg, 4.40, 4.45, 0.85, "W-from-N");
+      doorSwing(dwg, 4.45, 5.80, 0.75, "S-from-W");
+      doorSwing(dwg, 5.80, 5.80, 0.80, "S-from-W");
+    }
+
+    // Exterior garden & eaves cues
+    const exg = el("g", { class: "layer-exterior", "pointer-events": "none" }, svg);
+    if (floor === "ground") {
+      txt(exg, 2.55, -0.22, "to garden ↑", { "font-family": "'Inconsolata', Consolas, monospace", "font-size": 0.17, fill: "#85917a" });
+      el("circle", { cx: 5.58, cy: 9.18, r: 0.08, fill: "#f2e1c8", stroke: "#756456", "stroke-width": 0.022 }, exg);
+    } else {
+      [1.05, 1.85, 2.65, 3.45, 4.25, 5.05].forEach((ry) => {
+        el("line", { x1: 0.65, y1: ry, x2: 2.35, y2: ry, stroke: "#cbbba9", "stroke-width": 0.018, "stroke-dasharray": "0.16 0.12" }, exg);
+      });
+    }
+
+    // Furniture & fixtures
+    const frg = el("g", { class: "layer-furniture", "pointer-events": "none" }, svg);
+    if (floor === "ground") {
+      // West counter + farmhouse sink
+      el("rect", { x: 0.65, y: 0.65, width: 0.60, height: 3.50, fill: "#efe6da", stroke: "#8d7c6e", "stroke-width": 0.024 }, frg);
+      el("rect", { x: 0.69, y: 2.40, width: 0.52, height: 0.90, rx: 0.05, fill: "#fcf9f3", stroke: "#756456", "stroke-width": 0.024 }, frg);
+      // North counter + 4-burner hob
+      el("rect", { x: 3.15, y: 0.65, width: 1.55, height: 0.60, fill: "#efe6da", stroke: "#8d7c6e", "stroke-width": 0.024 }, frg);
+      el("rect", { x: 3.45, y: 0.69, width: 1.00, height: 0.52, fill: "#e6dcd0", stroke: "#756456", "stroke-width": 0.024 }, frg);
+      [[3.70, 0.84], [4.20, 0.84], [3.70, 1.06], [4.20, 1.06]].forEach(([bx, by]) => {
+        el("circle", { cx: bx, cy: by, r: 0.08, fill: "none", stroke: "#756456", "stroke-width": 0.022 }, frg);
+      });
+      // Rectangular 4-chair dining table
+      el("rect", { x: 1.95, y: 2.35, width: 1.60, height: 0.90, rx: 0.05, fill: "#e4d8ca", stroke: "#756456", "stroke-width": 0.026 }, frg);
+      [[2.12, 2.02], [2.98, 2.02], [2.12, 3.30], [2.98, 3.30]].forEach(([cx, cy]) => {
+        el("rect", { x: cx, y: cy, width: 0.40, height: 0.27, rx: 0.04, fill: "#efe6da", stroke: "#8d7c6e", "stroke-width": 0.022 }, frg);
+      });
+      // WC
+      el("rect", { x: 5.28, y: 0.68, width: 0.52, height: 0.22, fill: "#fcf9f3", stroke: "#756456", "stroke-width": 0.024 }, frg);
+      el("ellipse", { cx: 5.54, cy: 1.12, rx: 0.20, ry: 0.22, fill: "#fcf9f3", stroke: "#756456", "stroke-width": 0.024 }, frg);
+      el("circle", { cx: 6.08, cy: 1.78, r: 0.18, fill: "#fcf9f3", stroke: "#756456", "stroke-width": 0.024 }, frg);
+      // Sitting room hearth, stove, bookcase, rug, armchair, lamp
+      el("rect", { x: 1.20, y: 6.55, width: 0.70, height: 1.30, fill: "#e6dcd0", stroke: "#b58c84", "stroke-width": 0.022 }, frg);
+      el("rect", { x: 1.22, y: 6.75, width: 0.46, height: 0.90, rx: 0.04, fill: "#7a6d64", stroke: "#5a4b3f", "stroke-width": 0.026 }, frg);
+      el("circle", { cx: 1.45, cy: 7.20, r: 0.10, fill: "#d9a57c" }, frg);
+      el("rect", { x: 0.85, y: 5.28, width: 2.00, height: 0.40, fill: "#e4d8ca", stroke: "#8d7c6e", "stroke-width": 0.024 }, frg);
+      el("rect", { x: 2.05, y: 6.20, width: 2.30, height: 1.60, fill: "#f0e3de", stroke: "#d4b7b0", "stroke-width": 0.022 }, frg);
+      el("rect", { x: 2.65, y: 6.60, width: 0.90, height: 0.80, rx: 0.12, fill: "#e6cfc9", stroke: "#9e7870", "stroke-width": 0.026 }, frg);
+      el("rect", { x: 3.78, y: 6.32, width: 0.50, height: 0.50, fill: "#e4d8ca", stroke: "#8d7c6e", "stroke-width": 0.022 }, frg);
+      el("circle", { cx: 4.03, cy: 6.57, r: 0.13, fill: "#f7eedf", stroke: "#8d7c6e", "stroke-width": 0.02 }, frg);
+      // Mudroom bench against plastered west spandrel (x = 6.35..7.78, east flight CLEAR!)
+      el("rect", { x: 6.35, y: 4.08, width: 1.43, height: 0.47, fill: "#e4d8ca", stroke: "#756456", "stroke-width": 0.024 }, frg);
+      el("ellipse", { cx: 6.72, cy: 4.74, rx: 0.09, ry: 0.13, fill: "#857567", opacity: 0.65 }, frg);
+      el("ellipse", { cx: 7.02, cy: 4.74, rx: 0.09, ry: 0.13, fill: "#857567", opacity: 0.65 }, frg);
+    } else {
+      // Bedroom: south headboard, east nightstand, west eaves window
+      el("rect", { x: 1.65, y: 3.55, width: 1.60, height: 2.13, rx: 0.07, fill: "#fcf9f3", stroke: "#756456", "stroke-width": 0.028 }, frg);
+      el("line", { x1: 1.60, y1: 5.65, x2: 3.30, y2: 5.65, stroke: "#5a4b3f", "stroke-width": 0.055 }, frg);
+      el("rect", { x: 1.80, y: 5.18, width: 0.56, height: 0.36, rx: 0.05, fill: "#f4efe6", stroke: "#8d7c6e", "stroke-width": 0.02 }, frg);
+      el("rect", { x: 2.54, y: 5.18, width: 0.56, height: 0.36, rx: 0.05, fill: "#f4efe6", stroke: "#8d7c6e", "stroke-width": 0.02 }, frg);
+      el("rect", { x: 1.65, y: 3.55, width: 1.60, height: 0.80, fill: "#e6cfc9", stroke: "#cfaea6", "stroke-width": 0.02 }, frg);
+      // Nightstand east side
+      el("rect", { x: 3.45, y: 5.15, width: 0.53, height: 0.53, fill: "#e4d8ca", stroke: "#756456", "stroke-width": 0.024 }, frg);
+      el("circle", { cx: 3.71, cy: 5.41, r: 0.09, fill: "#e6cfc9", stroke: "#8d7c6e", "stroke-width": 0.02 }, frg);
+      // Window seat cushion & runner
+      el("rect", { x: 4.55, y: 0.62, width: 1.70, height: 0.43, fill: "#eae0d3", stroke: "#756456", "stroke-width": 0.024 }, frg);
+      el("rect", { x: 4.65, y: 0.68, width: 0.36, height: 0.28, rx: 0.04, fill: "#e6cfc9", stroke: "#9e7870", "stroke-width": 0.02 }, frg);
+      el("rect", { x: 4.92, y: 1.48, width: 0.96, height: 1.95, fill: "#f0e3de", stroke: "#d4b7b0", "stroke-width": 0.02 }, frg);
+      // Bathroom fixtures
+      el("rect", { x: 0.68, y: 5.88, width: 1.77, height: 0.62, rx: 0.18, fill: "#fcf9f3", stroke: "#756456", "stroke-width": 0.026 }, frg);
+      el("rect", { x: 0.82, y: 5.98, width: 1.49, height: 0.42, rx: 0.14, fill: "#e6edf0", stroke: "#9eb3bc", "stroke-width": 0.02 }, frg);
+      el("rect", { x: 3.40, y: 7.78, width: 0.70, height: 0.54, rx: 0.12, fill: "#fcf9f3", stroke: "#756456", "stroke-width": 0.024 }, frg);
+      el("ellipse", { cx: 3.75, cy: 8.05, rx: 0.22, ry: 0.16, fill: "#e6edf0", stroke: "#9eb3bc", "stroke-width": 0.02 }, frg);
+      el("rect", { x: 4.68, y: 8.10, width: 0.50, height: 0.22, fill: "#fcf9f3", stroke: "#756456", "stroke-width": 0.024 }, frg);
+      el("ellipse", { cx: 4.93, cy: 7.82, rx: 0.20, ry: 0.24, fill: "#fcf9f3", stroke: "#756456", "stroke-width": 0.024 }, frg);
+      // Sewing room
+      el("rect", { x: 5.95, y: 7.62, width: 1.60, height: 0.70, fill: "#e4d8ca", stroke: "#756456", "stroke-width": 0.026 }, frg);
+      el("rect", { x: 6.48, y: 7.78, width: 0.54, height: 0.34, fill: "#7a6d64", stroke: "#5a4b3f", "stroke-width": 0.02 }, frg);
+      el("rect", { x: 6.45, y: 6.92, width: 0.60, height: 0.54, rx: 0.08, fill: "#efe6da", stroke: "#8d7c6e", "stroke-width": 0.024 }, frg);
+      el("circle", { cx: 8.45, cy: 7.55, r: 0.24, fill: "#efe6da", stroke: "#756456", "stroke-width": 0.024 }, frg);
+      el("circle", { cx: 8.45, cy: 7.55, r: 0.06, fill: "#756456" }, frg);
+      txt(frg, 8.45, 7.98, "dress form", { "font-family": "'Inconsolata', Consolas, monospace", "font-size": 0.145, fill: "#857567" });
+      el("circle", { cx: 8.45, cy: 6.62, r: 0.27, fill: "#ece2d3", stroke: "#8d7c6e", "stroke-width": 0.022, "stroke-dasharray": "0.09 0.07" }, frg);
+      txt(frg, 8.45, 6.22, "basket", { "font-family": "'Inconsolata', Consolas, monospace", "font-size": 0.145, fill: "#857567" });
+    }
+
+    // Room labels & dims
+    const lg = el("g", { class: "layer-labels", "pointer-events": "none" }, svg);
+    if (floor === "ground") {
+      txt(lg, 2.75, 1.62, "kitchen & dining", { "font-size": 0.26 });
+      txt(lg, 2.75, 1.88, "4.2 × 4.6 m · ~19.3 m²", { "font-family": "'Inconsolata', Consolas, monospace", "font-size": 0.165, fill: "#857567" });
+      txt(lg, 5.58, 2.28, "wc", { "font-size": 0.24 });
+      txt(lg, 5.58, 2.52, "~3.5 m²", { "font-family": "'Inconsolata', Consolas, monospace", "font-size": 0.155, fill: "#857567" });
+      txt(lg, 3.25, 7.98, "sitting room", { "font-size": 0.26 });
+      txt(lg, 3.25, 8.23, "4.8 × 3.2 m · ~15.4 m²", { "font-family": "'Inconsolata', Consolas, monospace", "font-size": 0.165, fill: "#857567" });
+      txt(lg, 7.50, 6.22, "entrance / mudroom", { "font-size": 0.24 });
+      txt(lg, 7.50, 6.47, "~19.5 m² incl. hall", { "font-family": "'Inconsolata', Consolas, monospace", "font-size": 0.16, fill: "#857567" });
+    } else {
+      txt(lg, 2.50, 1.56, "bedroom", { "font-size": 0.27 });
+      txt(lg, 2.50, 1.82, "3.8 × 5.2 m · ~19.8 m²", { "font-family": "'Inconsolata', Consolas, monospace", "font-size": 0.165, fill: "#857567" });
+      txt(lg, 5.40, 2.25, "window seat", { "font-size": 0.23 });
+      txt(lg, 5.40, 2.50, "& landing · ~15.8 m²", { "font-family": "'Inconsolata', Consolas, monospace", "font-size": 0.155, fill: "#857567" });
+      txt(lg, 3.10, 7.12, "bathroom", { "font-size": 0.26 });
+      txt(lg, 3.10, 7.37, "4.8 × 2.6 m · ~12.5 m²", { "font-family": "'Inconsolata', Consolas, monospace", "font-size": 0.165, fill: "#857567" });
+      txt(lg, 7.40, 6.32, "sewing room", { "font-size": 0.25 });
+      txt(lg, 7.40, 6.57, "4.0 × 2.6 m · ~10.4 m²", { "font-family": "'Inconsolata', Consolas, monospace", "font-size": 0.16, fill: "#857567" });
+    }
+
+    return svg;
+  }
+
+  // Mount SVGs
+  document.getElementById("elevationMount").appendChild(buildElevationSVG());
+  document.getElementById("groundMount").appendChild(buildFloorSVG("ground", "gf"));
+  document.getElementById("upperMount").appendChild(buildFloorSVG("upper", "uf"));
+  document.getElementById("overlayBase").appendChild(buildFloorSVG("ground", "ovg", false));
+  document.getElementById("overlayTop").appendChild(buildFloorSVG("upper", "ovu", true));
+
+  // Inspector default & clicked states
+  const inspectorBody = document.getElementById("inspectorBody");
+
+  function renderDefaultInspector() {
+    document.querySelectorAll(".room-hit.selected").forEach((n) => n.classList.remove("selected"));
+    inspectorBody.innerHTML = `
+      <span class="inspector-badge">ready</span>
+      <h3 class="inspector-heading">select a room or anchor</h3>
+      <p class="inspector-dims">outer shell: 10.00&nbsp;m × 9.00&nbsp;m (~32.8'&nbsp;×&nbsp;29.5')</p>
+      <p class="inspector-copy">click any room, the staircase shaft, either chimney flue, the front door, or the elevation windows to inspect proportional dimensions, layout alignment, and key details.</p>
+      <ul class="inspector-list">
+        <li>both storeys share identical 0.60&nbsp;m (~23.6") stone exterior walls and a 3.00&nbsp;×&nbsp;3.40&nbsp;m stair shaft.</li>
+        <li>the east upper window aligns cleanly above the arched front door ; west and rear-east flues stack directly to the roof caps.</li>
+        <li>use <em>stacked overlay</em> to verify wall, flue, and stair-shaft alignment pixel for pixel.</li>
+      </ul>
+      <p class="inspector-foot">all dimensions are rounded proportional values.</p>
+    `;
+  }
+
+  function renderRoomInspector(key) {
+    const d = INFO[key];
+    if (!d) return;
+    document.querySelectorAll(".room-hit.selected").forEach((n) => n.classList.remove("selected"));
+    document.querySelectorAll(`[data-room="${key}"]`).forEach((n) => n.classList.add("selected"));
+    inspectorBody.innerHTML = `
+      <span class="inspector-badge ${d.badgeCls}">${d.badge}</span>
+      <h3 class="inspector-heading">${d.title}</h3>
+      <p class="inspector-dims">${d.dims}</p>
+      <p class="inspector-copy">${d.copy}</p>
+      <ul class="inspector-list">${d.bullets.map((b) => `<li>${b}</li>`).join("")}</ul>
+      <button type="button" class="btn inspector-reset" id="btnBackOverview">back to overview</button>
+    `;
+    document.getElementById("btnBackOverview").addEventListener("click", renderDefaultInspector);
+  }
+
+  document.addEventListener("click", (e) => {
+    const hit = e.target.closest("[data-room]");
+    if (hit) renderRoomInspector(hit.getAttribute("data-room"));
+  });
+
+  renderDefaultInspector();
+
+  function escXML(s) {
+    return String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  function renderDraftingNotes() {
+    const body = document.getElementById("draftingNotesBody");
+    const bulletsHtml = (NOTES.bullets || [])
+      .map((b) => `<li>${escXML(b)}</li>`)
+      .join("");
+    body.innerHTML = `
+      ${NOTES.badge ? `<span class="inspector-badge study">${escXML(NOTES.badge)}</span>` : ""}
+      ${NOTES.summary ? `<p class="notes-copy">${escXML(NOTES.summary)}</p>` : ""}
+      ${NOTES.heading ? `<p class="notes-subhead">${escXML(NOTES.heading)}</p>` : ""}
+      ${bulletsHtml ? `<ul class="inspector-list">${bulletsHtml}</ul>` : ""}
+    `;
+  }
+  renderDraftingNotes();
+
+  // View switching
+  const btnSide = document.getElementById("btnSideBySide");
+  const btnOver = document.getElementById("btnOverlay");
+  const plansGrid = document.getElementById("plansGrid");
+  const overlayCard = document.getElementById("overlayCard");
+  const overlaySliders = document.getElementById("overlaySliders");
+
+  btnSide.addEventListener("click", () => {
+    btnSide.classList.add("active");
+    btnOver.classList.remove("active");
+    plansGrid.classList.remove("hidden");
+    overlayCard.classList.remove("visible");
+    overlaySliders.classList.remove("visible");
+  });
+
+  btnOver.addEventListener("click", () => {
+    btnOver.classList.add("active");
+    btnSide.classList.remove("active");
+    plansGrid.classList.add("hidden");
+    overlayCard.classList.add("visible");
+    overlaySliders.classList.add("visible");
+  });
+
+  // Overlay opacity sliders
+  const rngGround = document.getElementById("rngGround");
+  const rngUpper = document.getElementById("rngUpper");
+  const valGround = document.getElementById("valGround");
+  const valUpper = document.getElementById("valUpper");
+  const overlayBase = document.getElementById("overlayBase");
+  const overlayTop = document.getElementById("overlayTop");
+
+  function syncOpacity() {
+    valGround.textContent = `${rngGround.value}%`;
+    valUpper.textContent = `${rngUpper.value}%`;
+    overlayBase.style.opacity = (Number(rngGround.value) / 100).toFixed(2);
+    overlayTop.style.opacity = (Number(rngUpper.value) / 100).toFixed(2);
+  }
+  rngGround.addEventListener("input", syncOpacity);
+  rngUpper.addEventListener("input", syncOpacity);
+  syncOpacity();
+
+  // Layer toggles
+  const viewportRoot = document.getElementById("viewportRoot");
+  [
+    ["chkGrid", "hide-grid"],
+    ["chkGuides", "hide-guides"],
+    ["chkFlues", "hide-flues"],
+    ["chkLabels", "hide-labels"],
+    ["chkFurniture", "hide-furniture"],
+    ["chkFlow", "hide-flow"],
+    ["chkExterior", "hide-exterior"]
+  ].forEach(([id, cls]) => {
+    document.getElementById(id).addEventListener("change", (e) => {
+      viewportRoot.classList.toggle(cls, !e.target.checked);
+    });
+  });
+
+  // Export clean standalone SVGs wrapped in cream paper background
+  function downloadSVG(filename, content) {
+    const blob = new Blob([`<?xml version="1.0" encoding="UTF-8"?>\n` + content], { type: "image/svg+xml;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 400);
+  }
+
+  function cloneRespectingLayers(selector, bgViewBox, titleText) {
+    const src = document.querySelector(selector);
+    const clone = src.cloneNode(true);
+    ["hide-grid", "hide-guides", "hide-flues", "hide-labels", "hide-furniture", "hide-flow", "hide-exterior"].forEach((cls) => {
+      if (viewportRoot.classList.contains(cls)) {
+        const layerCls = cls.replace("hide-", "layer-");
+        clone.querySelectorAll(`.${layerCls}`).forEach((n) => n.remove());
+      }
+    });
+    const bg = document.createElementNS(NS, "rect");
+    const [vx, vy, vw, vh] = bgViewBox.split(" ");
+    bg.setAttribute("x", vx);
+    bg.setAttribute("y", vy);
+    bg.setAttribute("width", vw);
+    bg.setAttribute("height", vh);
+    bg.setAttribute("fill", "#fcf9f3");
+    clone.insertBefore(bg, clone.firstChild);
+    if (titleText) {
+      const t = document.createElementNS(NS, "text");
+      t.setAttribute("x", Number(vx) + Number(vw) / 2);
+      t.setAttribute("y", Number(vy) + 0.34);
+      t.setAttribute("text-anchor", "middle");
+      t.setAttribute("font-family", "Georgia, serif");
+      t.setAttribute("font-size", "0.30");
+      t.setAttribute("fill", "#5a4b3f");
+      t.textContent = titleText;
+      clone.appendChild(t);
+    }
+    return clone.outerHTML;
+  }
+
+  document.querySelectorAll("[data-export]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const kind = btn.getAttribute("data-export");
+      if (kind === "ground") {
+        downloadSVG("chasa_dals_flurs_ground_floor.svg", cloneRespectingLayers("#groundMount svg", "-1.05 -0.85 11.75 10.75", "chasa dals flurs — ground floor"));
+      } else if (kind === "upper") {
+        downloadSVG("chasa_dals_flurs_upstairs.svg", cloneRespectingLayers("#upperMount svg", "-1.05 -0.85 11.75 10.75", "chasa dals flurs — upstairs"));
+      } else if (kind === "elevation") {
+        downloadSVG("chasa_dals_flurs_elevation.svg", cloneRespectingLayers("#elevationMount svg", "-2.6 -0.2 15.2 7.3", "chasa dals flurs — front exterior elevation"));
+      } else if (kind === "combined") {
+        const elev = cloneRespectingLayers("#elevationMount svg", "-2.6 -0.2 15.2 7.3", "");
+        const gf = cloneRespectingLayers("#groundMount svg", "-1.05 -0.85 11.75 10.75", "ground floor");
+        const uf = cloneRespectingLayers("#upperMount svg", "-1.05 -0.85 11.75 10.75", "upstairs");
+        const combined = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 940" width="1240" height="940">
+  <rect x="0" y="0" width="1240" height="940" fill="#fcf9f3"/>
+  <text x="620" y="34" text-anchor="middle" font-family="Georgia, serif" font-size="22" fill="#5a4b3f">chasa dals flurs — architectural schematic folio</text>
+  <g transform="translate(260,52) scale(0.95)">${elev.replace("<svg ", '<svg width="760" height="365" ')}</g>
+  <g transform="translate(40,425)">${gf.replace("<svg ", '<svg width="560" height="495" ')}</g>
+  <g transform="translate(640,425)">${uf.replace("<svg ", '<svg width="560" height="495" ')}</g>
+</svg>`;
+        downloadSVG("chasa_dals_flurs_combined_sheet.svg", combined);
+      }
+    });
+  });
+
+  document.getElementById("btnPrint").addEventListener("click", () => window.print());
+})();
+</script>
+</body>
+</html>
