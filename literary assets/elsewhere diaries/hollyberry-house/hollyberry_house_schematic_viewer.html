@@ -51,7 +51,7 @@
     padding: 14px 18px 18px;
   }
 
-  /* 1. compact 4-tier lowercase header (matches template) */
+  /* 1. compact 4-tier lowercase header */
   header.sheet-header {
     text-align: center;
     background: var(--surface);
@@ -501,8 +501,7 @@
     flex: 0 0 30px;
   }
 
-
-  /* interactive leaf hit areas ONLY — never placed on <g> wrappers or text! */
+  /* interactive leaf hit areas ONLY — never placed on <g> wrappers or text */
   svg text {
     pointer-events: none;
     stroke: none !important;
@@ -529,8 +528,6 @@
     vector-effect: non-scaling-stroke;
   }
 
-  /* softer selection on the full lower-facade background hit rect so it frames
-     the brick wall cleanly without cluttering windows or text */
   .room-hit.facade-hit:hover {
     fill: var(--rose);
     fill-opacity: 0.11;
@@ -616,7 +613,7 @@
       <section class="card">
         <div class="card-bar">
           <h2 class="card-title">front exterior elevation — alignment reference</h2>
-          <span class="card-meta">4 bays · x = 0.0′ to 28.0′ · bay 3 front door</span>
+          <span class="card-meta">4 bays · x = 0.0′ to 28.0′ · vertical height compressed</span>
         </div>
         <div id="elevationMount"></div>
       </section>
@@ -709,6 +706,7 @@
     depth: 44.0,
     wall: 1.25,     // 15" masonry exterior & party walls
     part: 0.50,     // 6" interior partitions
+    spineX: 14.5,   // shared front room east partition (x = 14.5' to 15.0')
     bays: [
       { id: "b1", cx: 4.2,  w: 3.2, label: "bay 1 (4.2′)" },
       { id: "b2", cx: 10.6, w: 3.2, label: "bay 2 (10.6′)" },
@@ -727,19 +725,19 @@
   };
 
   /* --------------------------------------------------------------------------
-     2. inspector notes (strictly lowercase throughout)
+     2. inspector notes (strictly lowercase british english)
      -------------------------------------------------------------------------- */
   const INFO = {
-    /* elevation: individual clickable elements + lower facade masonry */
+    /* elevation */
     "elev-facade": {
       badge: "facade anchor",
       badgeCls: "anchor",
       title: "front exterior elevation",
       dims: "south street facade · 28.0′ wide · 4 aligned bays",
-      copy: "strict four-bay brick townhouse facade drawn to the identical horizontal x scale as all three floor plans so bay guides drop cleanly onto every room below.",
+      copy: "strict four-bay brick townhouse facade drawn to the identical horizontal x scale as all three floor plans so bay guides drop cleanly onto every room below. vertical storey height is gently compressed for compact display.",
       bullets: [
         "bay 1 centre: 4.2′ | bay 2 centre: 10.6′.",
-        "bay 3 centre: 17.4′ (door + fanlight over solid under-stoop masonry).",
+        "bay 3 centre: 17.4′ (door + arched fanlight over solid under-stoop masonry).",
         "bay 4 centre: 23.8′ (hall & stairwell bay).",
         "click any individual window, the front door, the stoop, or the rear chimney stack to inspect that element alone."
       ]
@@ -761,10 +759,10 @@
       badgeCls: "parlour",
       title: "front door & arched fanlight",
       dims: "bay 3 · centre x = 17.4′ · parlour storey",
-      copy: "sage-green six-panel entrance door bearing a winter wreath, topped by a radial-barred arched fanlight within a pilastered classical surround.",
+      copy: "sage-green six-panel entrance door bearing a winter wreath, topped by a radial-barred arched fanlight within a pilastered classical surround flanked by carriage lanterns.",
       bullets: [
         "opens directly into the parlour entry hall (never onto the ground floor).",
-        "no sidelights ; flanked by hanging black lanterns.",
+        "0.65′ (~7.8″) interior jamb return clear of the study partition at x = 15.0′.",
         "aligned strictly below the bay 3 upper window."
       ]
     },
@@ -772,8 +770,8 @@
       badge: "ground floor",
       badgeCls: "ground",
       title: "stone stoop & steps",
-      dims: "bay 3 · ~6 steps · projecting south of wall",
-      copy: "straight flight of stone steps rising behind wrought-iron fencing from pavement grade up to the raised parlour entrance door.",
+      dims: "bay 3 · 6 stone steps · wrought-iron railings",
+      copy: "straight flight of six stone steps framed by wrought-iron railings rising from pavement grade up to the raised parlour entrance door.",
       bullets: [
         "conceals solid masonry across bay 3 on the ground floor.",
         "no ground-floor service door is included on this plan.",
@@ -783,20 +781,20 @@
     "elev-up-b1": {
       badge: "upper floor", badgeCls: "upper",
       title: "upper window — bay 1", dims: "3.2′ wide · centre x = 4.2′ · 6-over-6 sash",
-      copy: "leftmost upper-storey sash window lighting the front bathroom while keeping the four-bay brick facade strictly aligned.",
+      copy: "leftmost upper-storey sash window with pale stone lintel and sill, lighting the front bathroom while keeping the four-bay brick facade strictly aligned.",
       bullets: ["paired with frosted glazing cue inside the bathroom plan.", "aligns straight above parlour bay 1 and ground bay 1."]
     },
     "elev-up-b2": {
       badge: "upper floor", badgeCls: "upper",
       title: "upper window — bay 2", dims: "3.2′ wide · centre x = 10.6′ · 6-over-6 sash",
-      copy: "second upper-storey sash window inside the compact front bathroom, centred over parlour bay 2.",
-      bullets: ["keeps exterior rhythm unbroken with frosted glazing or pale curtains.", "clear of the east bathroom partition at x = 15.0′."]
+      copy: "second upper-storey sash window inside the compact front bathroom, centred over parlour bay 2 with stone lintel and sill.",
+      bullets: ["keeps exterior rhythm unbroken with frosted glazing or pale curtains.", "clear of the east bathroom partition at x = 14.5′ by 2.3′."]
     },
     "elev-up-b3": {
       badge: "upper floor", badgeCls: "upper",
       title: "upper window — bay 3", dims: "3.2′ wide · centre x = 17.4′ · 6-over-6 sash",
       copy: "upper sash window positioned directly above the sage-green entrance door and fanlight, bringing daylight to the upper landing.",
-      bullets: ["sits squarely inside the 7.0′ hall band between x = 15.5′ and 22.5′.", "unobstructed by any interior dividing wall."]
+      bullets: ["sits squarely inside the 8.0′ hall band between x = 15.0′ and 23.0′.", "0.8′ (~9.6″) reveal clear of the bathroom partition at x = 15.0′."]
     },
     "elev-up-b4": {
       badge: "upper floor", badgeCls: "upper",
@@ -806,33 +804,33 @@
     },
     "elev-pa-b1": {
       badge: "parlour floor", badgeCls: "parlour",
-      title: "parlour window — bay 1", dims: "3.2′ wide · centre x = 4.2′ · tall sash",
+      title: "parlour window — bay 1", dims: "3.2′ wide · centre x = 4.2′ · 6-over-6 tall sash",
       copy: "tall parlour-storey sash window illuminating the quiet front study / library.",
-      bullets: ["sits directly between upper bay 1 and ground under-stoop bay 1.", "framed with a pale stone lintel and sill."]
+      bullets: ["sits directly between upper bay 1 and ground under-stoop bay 1.", "framed with pale stone lintel and sill."]
     },
     "elev-pa-b2": {
       badge: "parlour floor", badgeCls: "parlour",
-      title: "parlour window — bay 2", dims: "3.2′ wide · centre x = 10.6′ · tall sash",
+      title: "parlour window — bay 2", dims: "3.2′ wide · centre x = 10.6′ · 6-over-6 tall sash",
       copy: "second tall parlour window serving the study / library along the south street front.",
-      bullets: ["framed clear of the library east partition at x = 15.0′."]
+      bullets: ["2.3′ clear of the library east partition at x = 14.5′."]
     },
     "elev-pa-b4": {
       badge: "parlour floor", badgeCls: "parlour",
-      title: "parlour window — bay 4", dims: "3.2′ wide · centre x = 23.8′ · tall sash",
+      title: "parlour window — bay 4", dims: "3.2′ wide · centre x = 23.8′ · 6-over-6 tall sash",
       copy: "tall parlour sash window lighting the entry hall beside the foot of the rising staircase.",
       bullets: ["keeps the south hall open and bright beside the bay 3 door."]
     },
     "elev-gf-b1": {
       badge: "under-stoop", badgeCls: "ground",
       title: "ground window — bay 1", dims: "3.2′ wide · centre x = 4.2′ · low sash",
-      copy: "low under-stoop window lighting the front dining room, screened at street level by front garden evergreens.",
-      bullets: ["aligned directly below parlour bay 1.", "no under-stoop service door is needed."]
+      copy: "low under-stoop window lighting the front dining room.",
+      bullets: ["aligned directly below parlour bay 1.", "no under-stoop service door is included."]
     },
     "elev-gf-b2": {
       badge: "under-stoop", badgeCls: "ground",
       title: "ground window — bay 2", dims: "3.2′ wide · centre x = 10.6′ · low sash",
       copy: "second low under-stoop window bringing street-side light onto the round six-chair dining table.",
-      bullets: ["aligned directly below parlour bay 2."]
+      bullets: ["aligned directly below parlour bay 2.", "2.3′ clear of the dining east partition at x = 14.5′."]
     },
     "elev-gf-b4": {
       badge: "under-stoop", badgeCls: "ground",
@@ -844,62 +842,72 @@
     /* ground floor rooms */
     "gf-kitchen": {
       badge: "ground floor · rear", badgeCls: "ground",
-      title: "the kitchen", dims: "21.25′ × 20.25′ · ~422 sq ft (~39.2 m²)",
-      copy: "rear kitchen with a farmhouse sink beneath twin north windows overlooking the garden, three open shelves along the east interior wall, and a rectangular four-chair table in the centre.",
+      title: "the kitchen", dims: "l-shaped · ~470 sq ft (~43.7 m²)",
+      copy: "full-width rear kitchen wrapping around a compact butler’s pantry. the farmhouse sink sits directly beneath paired north garden windows, open wall shelves line the pier beside the garden door, and a four-chair rectangular table anchors the room.",
       bullets: [
-        "rear garden door sits directly off the right half of the north wall (x = 16.6′–19.6′).",
-        "range / hob sits along the west party wall tied into flue 1.",
-        "east cased opening connects cleanly to the stair north landing and lower hall."
+        "paired north window (x = 4.0′–9.6′) centres cleanly over the farmhouse sink (x = 5.4′–8.2′).",
+        "three-tier open shelving sits along the north wall (x = 13.8′–18.4′) directly beside the rear garden door (x = 19.6′–22.6′).",
+        "range sits on the west party wall tied into flue 1 ; cased openings connect south to the dining room and lower hall."
+      ]
+    },
+    "gf-pantry": {
+      badge: "ground floor · larder", badgeCls: "ground",
+      title: "butler’s pantry", dims: "3.75′ × 8.5′ · ~32 sq ft (~3.0 m²)",
+      copy: "compact walk-in larder tucked neatly behind the rising stair head wall, keeping dry goods and winter stores out of the kitchen sightline without blocking the full-width north wall.",
+      bullets: [
+        "deep l-shaped shelving runs along the east and north interior walls.",
+        "2.6′ door swings west into the kitchen passage, well clear of the table.",
+        "solid south wall (y = 21.5′) separates the larder from the ground-to-parlour stair flight."
       ]
     },
     "gf-dining": {
       badge: "ground floor · front", badgeCls: "ground",
-      title: "dining room", dims: "13.75′ × 20.75′ · ~285 sq ft (~26.5 m²)",
-      copy: "front dining room housing a round six-chair table positioned beneath bays 1 and 2.",
+      title: "dining room", dims: "13.25′ × 20.75′ · ~275 sq ft (~25.5 m²)",
+      copy: "front dining room housing a round six-chair table positioned beneath bays 1 and 2, with direct access both from the lower hall and north through a cased doorway into the kitchen.",
       bullets: [
-        "lit by two subtle low under-stoop front windows.",
+        "lit by two low under-stoop front windows.",
         "sideboard rests against the blind left party wall.",
-        "single hinged door east opens off the lower hall."
+        "south-hinged door swings inward off the lower hall completely clear of every chair."
       ]
     },
     "gf-hall": {
       badge: "ground floor · circulation", badgeCls: "ground",
-      title: "lower hall & larder", dims: "shared bay 3–4 circulation band",
-      copy: "bright street-side lower hall serving the dining room, rear kitchen passage, and the foot of the rising straight staircase — with solid under-stoop masonry behind bay 3.",
+      title: "lower hall", dims: "~199 sq ft (~18.5 m²) · excl. stair shaft",
+      copy: "street-side lower hall linking the dining room, rear kitchen cased passage, and the foot of the rising straight staircase — with solid under-stoop masonry behind bay 3.",
       bullets: [
-        "bay 4 window lights the south end of the hall.",
-        "bay 3 carries no exterior door on this storey.",
-        "tidy pantry / larder wall runs north of the clear 4.25′ stair landing."
+        "bay 4 window lights the south end of the hall ; bay 3 carries no exterior door.",
+        "north wall at y = 21.5′ seals the pantry behind the rising stair flight.",
+        "cased passage (x = 17.0′–20.2′) leads straight into the rear kitchen."
       ]
     },
 
     /* parlour floor rooms */
     "pa-sitting": {
       badge: "parlour floor · rear", badgeCls: "parlour",
-      title: "the sitting room", dims: "l-shaped · ~403 sq ft (~37.4 m²)",
-      copy: "rear sitting room featuring a carved classical fireplace on the blind left party wall, a christmas tree tucked into the north-west corner, a built-in bookcase beside one tall rear sash window, and a dusty-rose sofa facing the fire.",
+      title: "the sitting room", dims: "l-shaped · ~469 sq ft (~43.6 m²)",
+      copy: "full-width rear sitting room featuring a carved classical fireplace on the blind left party wall, a christmas tree in the north-west corner, a built-in bookcase beside the tall rear sash window, a dusty-rose sofa facing the fire, and a quiet reading nook extending east.",
       bullets: [
         "fireplace aligns strictly with flue 2 of the stacked rear chimney.",
-        "round dark-wood coffee table centres the pale bordered rug.",
-        "entered from the parlour entry hall via a doorway clear of the furniture."
+        "east rear window (x = 19.5′–22.7′) aligns cleanly above the ground garden door below.",
+        "reclaimed east wing holds a slender console, small round side table, and armchair."
       ]
     },
     "pa-study": {
       badge: "parlour floor · front", badgeCls: "parlour",
-      title: "study / library", dims: "13.75′ × 20.75′ · ~285 sq ft (~26.5 m²)",
-      copy: "quiet front room furnished lightly with a period writing desk, reading chair, and wall bookcase.",
+      title: "study / library", dims: "13.25′ × 20.75′ · ~275 sq ft (~25.5 m²)",
+      copy: "quiet front room furnished lightly with a period wall bookcase, writing desk set closer to the shelving, and reading chair, leaving the eastern half of the room airy.",
       bullets: [
-        "tall sash windows in bays 1 and 2 overlook the street.",
-        "entered via a single hinged door off the bay 3 entry hall."
+        "tall 6-over-6 sash windows in bays 1 and 2 overlook the street.",
+        "south-hinged door off the bay 3 entry hall clears the desk comfortably."
       ]
     },
     "pa-hall": {
       badge: "parlour floor · entry", badgeCls: "parlour",
-      title: "entry hall", dims: "bay 3–4 axis · 3.5′ north corridor to stair landing",
-      copy: "primary entrance hall reached straight off the stone stoop through the sage-green door in bay 3, giving an unobstructed route to the study, rear sitting room, and both stair runs.",
+      title: "entry hall", dims: "~239 sq ft (~22.2 m²) · 4.0′ corridor to landing",
+      copy: "primary entrance hall reached straight off the stone stoop through the sage-green door in bay 3, with a generous return jamb and unobstructed routes to the study, sitting room, and both stair runs.",
       bullets: [
-        "north-left enters the sitting room at y = 21.5′ ; the 3.5′ east corridor runs clear to the rear stair landing.",
-        "left leads into study / library ; right rises up to the upper floor.",
+        "north door enters the sitting room ; 4.0′ east corridor leads clear onto the 4.25′ north landing.",
+        "left leads into study / library ; right climbs up to the upper floor.",
         "thin balustrade guards the west drop beside the stacked staircase shaft."
       ]
     },
@@ -907,26 +915,36 @@
     /* upper floor rooms */
     "up-bedroom": {
       badge: "upper floor · rear", badgeCls: "upper",
-      title: "primary bedroom", dims: "l-shaped · ~515 sq ft (~47.9 m²)",
-      copy: "generous rear bedroom wrapping into a quiet south-west dressing nook so the front bathroom stays compact. pairs the stacked left-wall fireplace (flue 3) with an armchair reading area.",
+      title: "primary bedroom", dims: "l-shaped · ~534 sq ft (~49.6 m²)",
+      copy: "generous full-width rear bedroom pairing the stacked west-wall fireplace (flue 3) and reading armchair with a double bed set against the east party wall, wrapping south into a sunlit dressing alcove.",
       bullets: [
-        "double bed with pillows sits cleanly on the rear east wall facing west.",
-        "two tall north sash windows overlook the winter garden.",
-        "entered via one inward door off the 3.5′ upper landing corridor (clear of the bathroom path)."
+        "two rear sash windows (x = 5.1′–8.5′ and 19.5′–22.7′) stack harmoniously with lower openings.",
+        "12.0′ clear floor spans between the hearth armchair and the foot of the bed.",
+        "entered via one inward door off the 4.0′ upper landing corridor."
+      ]
+    },
+    "up-closet": {
+      badge: "upper floor · storage", badgeCls: "upper",
+      title: "walk-in closet", dims: "6.75′ × 6.0′ · ~41 sq ft (~3.8 m²)",
+      copy: "tidy enclosed wardrobe room tucked along the west party wall between the bedroom and bathroom, aligning its north partition directly with the ground and parlour mid-wall datum.",
+      bullets: [
+        "hanging rails and folded linen shelving line the west and south walls.",
+        "2.6′ hinged door swings north into the open bedroom floor, keeping interior storage clear."
       ]
     },
     "up-bath": {
       badge: "upper floor · front", badgeCls: "upper",
-      title: "bathroom", dims: "13.75′ × 14.25′ · ~196 sq ft (~18.2 m²)",
-      copy: "compact front bathroom holding a bathtub, separate glass shower enclosure, vanity sink, and toilet bowl without intruding on the bedroom.",
+      title: "bathroom", dims: "13.25′ × 14.25′ · ~189 sq ft (~17.5 m²)",
+      copy: "compact front bathroom holding a freestanding bathtub, vanity sink centred on the solid pier between front windows, toilet bowl, and an optional separate glass shower enclosure.",
       bullets: [
-        "bays 1 and 2 remain aligned on the exterior facade with frosted glazing cues.",
-        "single inward door opens off the sunlit bay 3 landing."
+        "vanity basin (x = 6.0′–8.8′) sits cleanly between bays 1 and 2 to allow wall-mirror clearance.",
+        "frosted sash glazing keeps bays 1 and 2 aligned on the exterior facade.",
+        "north-west shower enclosure (3.4′ × 3.4′) is a modern convenience alongside period fixtures."
       ]
     },
     "up-landing": {
       badge: "upper floor · landing", badgeCls: "upper",
-      title: "upper landing", dims: "4.25′ clear north step-off · bay 3–4 light",
+      title: "upper landing", dims: "~213 sq ft (~19.8 m²) · 4.25′ north step-off",
       copy: "bright upper corridor receiving the top of the 14-tread flight with an unobstructed step-off onto the clear north landing, leading directly to the primary bedroom and bathroom.",
       bullets: [
         "thin balustrade guards the stairwell drop along x = 23.0′ and y = 32.5′.",
@@ -956,14 +974,14 @@
     "stair-ground": {
       badge: "vertical anchor", badgeCls: "anchor",
       title: "staircase — ground to parlour", dims: "3.75′ × 11.0′ · 14 straight treads",
-      copy: "identical shaft footprint across all three storeys. rises northward (up ↑) from the lower hall at y = 32.5′ to the clear 4.25′ north landing.",
-      bullets: ["unobstructed step-off into the kitchen passage.", "under-stair cupboard space tucked quietly beneath the higher slope."]
+      copy: "identical shaft footprint across all three storeys. rises northward (up ↑) from the lower hall at y = 32.5′ beneath the parlour north landing, arriving at parlour level (y = 21.5′).",
+      bullets: ["solid wall at y = 21.5′ separates the lower flight from the ground-floor butler’s pantry.", "under-stair storage fits discreetly beneath the upper rise."]
     },
     "stair-parlour": {
       badge: "vertical anchor", badgeCls: "anchor",
       title: "staircase — mid-floor (up & dn)", dims: "3.75′ × 11.0′ · 14 straight treads",
       copy: "stacked straight run with diagonal cut line: lower half climbs northward (up ↑) to the upper floor ; dashed upper half drops down (dn ↓) to the ground floor.",
-      bullets: ["thin balustrade along x = 23.0′ keeps the entry hall safe.", "both south entry and north step-off remain unobstructed."]
+      bullets: ["thin balustrade along x = 23.0′ keeps the entry hall safe.", "both south entry and 4.25′ north landing remain unobstructed."]
     },
     "stair-upper": {
       badge: "vertical anchor", badgeCls: "anchor",
@@ -973,21 +991,21 @@
     }
   };
 
-  /* drafting notes & working assumptions (shown below inspector; no footer line) */
+  /* drafting notes & working assumptions (standalone reference; no footer line) */
   const NOTES = {
     badge: "observational study",
     summary: "this schematic is an observational study of the home; the overall scale and internal dimensions are proportional assumptions rather than surveyed measurements.",
     heading: "working assumptions",
     bullets: [
-      "outer footprint: 28.0′ × 44.0′ (~8.53 m × 13.41 m) in imperial units.",
-      "walls: 15″ outer masonry and party walls; 6″ interior partitions.",
-      "storeys & stairs: ~10′ floor-to-floor heights; 14-tread straight stair run with 4.25′ clear north landing.",
-      "chimneys & flues: 3-flue stacked chimney breast on the blind left party wall serving the kitchen range, sitting room fireplace, and bedroom hearth."
+      "outer footprint: 28.0′ × 44.0′ (~8.53 m × 13.41 m) in imperial units ; front elevation vertical height compressed for compact display.",
+      "walls: 15″ outer masonry and blind party walls ; 6″ interior partitions with front spine aligned at x = 14.5′ for generous bay 3 door and window reveals.",
+      "storeys & stairs: ~10′ floor-to-floor heights ; stacked 14-tread straight stair shaft rising beneath the ground head wall to clear 4.25′ north landings above.",
+      "chimneys & rear bays: 3-flue stacked chimney breast on the blind west party wall ; rear openings align along x = 6.8′ and x = 21.1′ across storeys."
     ]
   };
 
   /* --------------------------------------------------------------------------
-     3. svg primitives (pure leaf hit shapes so text never blurs or doubles!)
+     3. svg primitives (pure leaf hit shapes so text never blurs or doubles)
      -------------------------------------------------------------------------- */
   function el(tag, attrs = {}, parent = null) {
     const n = document.createElementNS(NS, tag);
@@ -1037,6 +1055,24 @@
     });
   }
 
+  function drawSashElev(parent, x, y, w, h, lintelH = 0.28, sillH = 0.16, sixOverSix = true) {
+    // stone lintel & sill
+    el("rect", { x: x - 0.16, y: y - lintelH, width: w + 0.32, height: lintelH, fill: "#e6dfd2", stroke: "#756456", "stroke-width": 0.05 }, parent);
+    el("rect", { x: x - 0.18, y: y + h, width: w + 0.36, height: sillH, fill: "#e6dfd2", stroke: "#756456", "stroke-width": 0.05 }, parent);
+    // glazing box + meeting rail
+    el("rect", { x, y, width: w, height: h, fill: "#d5dfe4", stroke: "#756456", "stroke-width": 0.075 }, parent);
+    el("line", { x1: x, y1: y + h / 2, x2: x + w, y2: y + h / 2, stroke: "#756456", "stroke-width": 0.065 }, parent);
+    if (sixOverSix) {
+      // 6-over-6 muntins (two vertical bars + one mid horizontal bar per sash)
+      [1/3, 2/3].forEach((f) => {
+        el("line", { x1: x + w * f, y1: y, x2: x + w * f, y2: y + h, stroke: "#756456", "stroke-width": 0.032, "stroke-opacity": 0.72 }, parent);
+      });
+      [1/4, 3/4].forEach((f) => {
+        el("line", { x1: x, y1: y + h * f, x2: x + w, y2: y + h * f, stroke: "#756456", "stroke-width": 0.032, "stroke-opacity": 0.72 }, parent);
+      });
+    }
+  }
+
   function drawDoorH(partGroup, flowGroup, x, y, len, swing = "down", hinge = "start", kind = "hinged", maskWall = true) {
     if (maskWall) el("rect", { x, y: y - 0.27, width: len, height: 0.54, fill: "#fcf9f3" }, partGroup);
     if (kind === "cased") {
@@ -1066,8 +1102,8 @@
   }
 
   /* --------------------------------------------------------------------------
-     4. front exterior elevation — separate clickable windows, door, stoop,
-        chimney & lower brick facade (zero <g> wrapping, zero blurry text!)
+     4. front exterior elevation — aligned bays, 6-over-6 muntins, lanterns,
+        and wrought-iron stoop railings
      -------------------------------------------------------------------------- */
   function buildElevationSVG() {
     const svg = el("svg", {
@@ -1091,7 +1127,7 @@
     el("line", { x1: 0, y1: 7.1, x2: 28, y2: 7.1, stroke: "#c9baa8", "stroke-width": 0.05, "stroke-dasharray": "0.3 0.25" }, svg);
     el("line", { x1: 0, y1: 12.0, x2: 28, y2: 12.0, stroke: "#c9baa8", "stroke-width": 0.05, "stroke-dasharray": "0.3 0.25" }, svg);
 
-    // ground line & right-side storey labels (pointer-events: none!)
+    // ground line & right-side storey labels (pointer-events: none)
     el("line", { x1: -2.9, y1: 14.0, x2: 30.2, y2: 14.0, stroke: "#5a4b3f", "stroke-width": 0.09 }, svg);
     txt(svg, -1.75, 13.78, "grade", { "font-family": "'Inconsolata', Consolas, monospace", "font-size": 0.56, fill: "#857567", "text-anchor": "end" });
     txt(svg, 29.0, 4.65, "upper", { "font-size": 0.68, fill: "#857567", "text-anchor": "start" });
@@ -1105,48 +1141,61 @@
       txt(gg, b.cx, 16.55, b.label, { "font-family": "'Inconsolata', Consolas, monospace", "font-size": 0.58, fill: "#8c744f" });
     });
 
-    // upper-storey sash windows (bays 1–4)
+    // upper-storey 6-over-6 sash windows (bays 1–4)
     HOUSE.bays.forEach((b) => {
-      const wx = b.cx - b.w / 2;
-      el("rect", { x: wx, y: 3.15, width: b.w, height: 2.85, fill: "#d5dfe4", stroke: "#756456", "stroke-width": 0.075 }, svg);
-      el("line", { x1: wx, y1: 4.58, x2: wx + b.w, y2: 4.58, stroke: "#756456", "stroke-width": 0.06 }, svg);
+      drawSashElev(svg, b.cx - b.w / 2, 3.15, b.w, 2.85, 0.28, 0.16, true);
     });
 
-    // parlour-storey sash windows (bays 1, 2, 4)
+    // parlour-storey 6-over-6 tall sash windows (bays 1, 2, 4)
     HOUSE.bays.forEach((b) => {
       if (b.id === "b3") return;
-      const wx = b.cx - b.w / 2;
-      el("rect", { x: wx, y: 8.10, width: b.w, height: 3.25, fill: "#d5dfe4", stroke: "#756456", "stroke-width": 0.075 }, svg);
-      el("line", { x1: wx, y1: 9.72, x2: wx + b.w, y2: 9.72, stroke: "#756456", "stroke-width": 0.06 }, svg);
+      drawSashElev(svg, b.cx - b.w / 2, 8.10, b.w, 3.25, 0.28, 0.16, true);
     });
 
-    // parlour bay 3 classical surround, sage front door & arched fanlight
+    // parlour bay 3 classical surround, sage front door, wreath & radial arched fanlight
     const dx = 17.4 - 1.75;
     el("rect", { x: dx - 0.55, y: 7.70, width: 4.6, height: 4.30, fill: "#f6f0e6", stroke: "#756456", "stroke-width": 0.065 }, svg);
+    // cornice pediment band
+    el("rect", { x: dx - 0.72, y: 7.42, width: 4.94, height: 0.28, fill: "#e6dfd2", stroke: "#756456", "stroke-width": 0.06 }, svg);
     el("path", { d: `M${dx},12.0 L${dx},8.95 A1.75,0.95 0 0 1 ${dx + 3.5},8.95 L${dx + 3.5},12.0 Z`, fill: "#7a8a78", stroke: "#5a4b3f", "stroke-width": 0.085 }, svg);
+    // arched fanlight glass & radial bars
+    el("path", { d: `M${dx + 0.08},8.92 A1.67,0.88 0 0 1 ${dx + 3.42},8.92 Z`, fill: "#d5dfe4", stroke: "#756456", "stroke-width": 0.045 }, svg);
+    el("line", { x1: 17.4, y1: 8.92, x2: 17.4, y2: 8.06, stroke: "#fcf9f3", "stroke-width": 0.045 }, svg);
+    el("line", { x1: 17.4, y1: 8.92, x2: 16.32, y2: 8.24, stroke: "#fcf9f3", "stroke-width": 0.04 }, svg);
+    el("line", { x1: 17.4, y1: 8.92, x2: 18.48, y2: 8.24, stroke: "#fcf9f3", "stroke-width": 0.04 }, svg);
     el("line", { x1: dx, y1: 8.95, x2: dx + 3.5, y2: 8.95, stroke: "#fcf9f3", "stroke-width": 0.06 }, svg);
-    el("circle", { cx: 17.4, cy: 10.15, r: 0.52, fill: "none", stroke: "#52614b", "stroke-width": 0.16 }, svg);
+    // wreath
+    el("circle", { cx: 17.4, cy: 10.22, r: 0.52, fill: "none", stroke: "#52614b", "stroke-width": 0.16 }, svg);
+    // flanking black carriage lanterns
+    [dx - 0.92, dx + 4.42].forEach((lx) => {
+      el("line", { x1: lx < 17.4 ? lx + 0.25 : lx - 0.25, y1: 9.35, x2: lx, y2: 9.35, stroke: "#4f443c", "stroke-width": 0.05 }, svg);
+      el("rect", { x: lx - 0.16, y: 9.15, width: 0.32, height: 0.44, rx: 0.04, fill: "#e8dfc8", stroke: "#4f443c", "stroke-width": 0.055 }, svg);
+      el("polygon", { points: `${lx - 0.20},9.15 ${lx + 0.20},9.15 ${lx},8.95`, fill: "#4f443c" }, svg);
+    });
 
     // ground-floor under-stoop windows (bays 1, 2, 4 — bay 3 is solid under-stoop masonry)
     HOUSE.bays.forEach((b) => {
       if (b.id === "b3") return;
-      const wx = b.cx - b.w / 2;
-      el("rect", { x: wx, y: 12.45, width: b.w, height: 1.15, fill: "#d5dfe4", stroke: "#756456", "stroke-width": 0.065 }, svg);
+      drawSashElev(svg, b.cx - b.w / 2, 12.45, b.w, 1.15, 0.20, 0.12, false);
     });
 
-    // stone stoop steps in front of bay 3
+    // stone stoop steps + wrought-iron railings in front of bay 3
     for (let i = 0; i < 6; i++) {
       el("rect", { x: dx - 0.55, y: 12.0 + i * 0.42, width: 4.6, height: 0.42, fill: "#e6ddd2", stroke: "#756456", "stroke-width": 0.055 }, svg);
     }
+    const eg = el("g", { class: "layer-exterior", "pointer-events": "none" }, svg);
+    // wrought-iron stoop railings
+    [dx - 0.55, dx + 4.05].forEach((rx) => {
+      el("line", { x1: rx, y1: 11.2, x2: rx, y2: 14.52, stroke: "#5a4b3f", "stroke-width": 0.07 }, eg);
+      el("line", { x1: rx + (rx < 17.4 ? -0.45 : 0.45), y1: 12.9, x2: rx + (rx < 17.4 ? -0.45 : 0.45), y2: 14.52, stroke: "#5a4b3f", "stroke-width": 0.06 }, eg);
+      el("line", { x1: rx, y1: 11.2, x2: rx + (rx < 17.4 ? -0.45 : 0.45), y2: 12.9, stroke: "#5a4b3f", "stroke-width": 0.065 }, eg);
+    });
 
-    // ---- dedicated LEAF hit layer (NEVER wrapping shapes or text!) ----
+    // ---- dedicated LEAF hit layer (NEVER wrapping shapes or text) ----
     const hits = el("g", { class: "elev-hits" }, svg);
-    // lower facade & general masonry wall sits FIRST (underneath every specific opening)
     hitRect(hits, 0, 2.15, 28, 12.65, "elev-facade", "facade-hit");
-    // chimney hit (inside flue-toggle group)
     const chHit = el("g", { class: "layer-flues" }, hits);
     hitRect(chHit, 0.0, 0.65, 2.75, 1.00, "elev-chimney");
-    // individual window, door & stoop hits sit cleanly ON TOP
     HOUSE.bays.forEach((b) => {
       const wx = b.cx - b.w / 2;
       hitRect(hits, wx, 3.15, b.w, 2.85, `elev-up-${b.id}`);
@@ -1155,17 +1204,18 @@
         hitRect(hits, wx, 12.45, b.w, 1.15, `elev-gf-${b.id}`);
       }
     });
-    hitRect(hits, dx - 0.55, 7.70, 4.6, 4.30, "elev-door");
+    hitRect(hits, dx - 0.55, 7.42, 4.6, 4.58, "elev-door");
     hitRect(hits, dx - 0.55, 12.0, 4.6, 2.52, "elev-stoop");
 
     return svg;
   }
 
   /* --------------------------------------------------------------------------
-     5. floor plans — identical 28.0' × 44.0' shell, aligned bays, chimney & stairs
+     5. floor plans — identical 28.0' x 44.0' shell, aligned spine x=14.5',
+        stacked chimney & stairs, zero sealed voids
      -------------------------------------------------------------------------- */
   function buildFloorSVG(floorId, isOverlayUpper = false) {
-    const W = HOUSE.width, D = HOUSE.depth, T = HOUSE.wall;
+    const W = HOUSE.width, D = HOUSE.depth, T = HOUSE.wall, SX = HOUSE.spineX;
     const svg = el("svg", {
       viewBox: "-3.1 -3.0 34.0 50.8",
       preserveAspectRatio: "xMidYMid meet",
@@ -1228,11 +1278,11 @@
     }
 
     if (floorId === "ground") {
-      // stoop outline (exterior cue below bay 3 — no door on ground floor!)
+      // stoop outline (exterior cue below bay 3 — no door on ground floor)
       el("rect", { x: 15.1, y: D, width: 4.6, height: 3.1, fill: "#efe6da", stroke: "#99887a", "stroke-width": 0.06, "stroke-dasharray": "0.3 0.25" }, extG);
       txt(extG, 17.4, D + 1.15, "stoop above", { "font-family": "'Inconsolata', Consolas, monospace", "font-size": 0.48, fill: "#857567" });
-      // rear flagstone step outside garden door
-      el("rect", { x: 16.4, y: -1.1, width: 3.4, height: 1.1, fill: "#efe6da", stroke: "#99887a", "stroke-width": 0.055 }, extG);
+      // rear flagstone step outside garden door (aligned at cx = 21.1')
+      el("rect", { x: 19.4, y: -1.1, width: 3.4, height: 1.1, fill: "#efe6da", stroke: "#99887a", "stroke-width": 0.055 }, extG);
 
       // front under-stoop windows (bays 1, 2, 4; bay 3 strictly solid masonry)
       HOUSE.bays.forEach((b) => {
@@ -1241,63 +1291,75 @@
         el("rect", { x: wx, y: D - T, width: b.w, height: T, fill: "#d5dfe4", stroke: "#756456", "stroke-width": 0.07 }, svg);
         el("line", { x1: wx, y1: D - T / 2, x2: wx + b.w, y2: D - T / 2, stroke: "#756456", "stroke-width": 0.05 }, svg);
       });
-      // rear kitchen twin windows & garden door
-      [[3.0, 3.2], [8.8, 3.2]].forEach(([wx, ww]) => {
-        el("rect", { x: wx, y: 0, width: ww, height: T, fill: "#d5dfe4", stroke: "#756456", "stroke-width": 0.07 }, svg);
-        el("line", { x1: wx, y1: T / 2, x2: wx + ww, y2: T / 2, stroke: "#756456", "stroke-width": 0.05 }, svg);
-      });
-      el("rect", { x: 16.6, y: 0, width: 3.0, height: T, fill: "#fcf9f3", stroke: "#756456", "stroke-width": 0.07 }, svg);
-      drawDoorH(partG, flowG, 16.6, T, 3.0, "down", "end", "hinged", false);
-      txt(lblG, 18.1, -0.35, "garden ↑", { "font-family": "'Inconsolata', Consolas, monospace", "font-size": 0.48, fill: "#857567" });
 
-      // interior partitions (solid head wall encloses north side of ground-to-parlour stair)
+      // rear paired double-sash kitchen window centred cleanly over farmhouse sink (x = 4.0' to 9.6')
+      el("rect", { x: 4.0, y: 0, width: 2.6, height: T, fill: "#d5dfe4", stroke: "#756456", "stroke-width": 0.07 }, svg);
+      el("line", { x1: 4.0, y1: T / 2, x2: 6.6, y2: T / 2, stroke: "#756456", "stroke-width": 0.05 }, svg);
+      el("rect", { x: 6.6, y: 0, width: 0.4, height: T, fill: "#dfd3c4", stroke: "#756456", "stroke-width": 0.06 }, svg);
+      el("rect", { x: 7.0, y: 0, width: 2.6, height: T, fill: "#d5dfe4", stroke: "#756456", "stroke-width": 0.07 }, svg);
+      el("line", { x1: 7.0, y1: T / 2, x2: 9.6, y2: T / 2, stroke: "#756456", "stroke-width": 0.05 }, svg);
+
+      // rear garden door (x = 19.6' to 22.6', cx = 21.1')
+      el("rect", { x: 19.6, y: 0, width: 3.0, height: T, fill: "#fcf9f3", stroke: "#756456", "stroke-width": 0.07 }, svg);
+      drawDoorH(partG, flowG, 19.6, T, 3.0, "down", "end", "hinged", false);
+      txt(lblG, 21.1, -0.45, "garden ↑", { "font-family": "'Inconsolata', Consolas, monospace", "font-size": 0.48, fill: "#857567" });
+
+      // interior partitions (full-width head wall seals pantry behind rising stair; shortened pantry y=12.5'..21.5')
       el("rect", { x: 1.25, y: 21.5, width: 25.50, height: 0.50, fill: "#ece3d7", stroke: "#7c6b5d", "stroke-width": 0.07 }, partG);
-      el("rect", { x: 15.0, y: 22.0, width: 0.50, height: 20.75, fill: "#ece3d7", stroke: "#7c6b5d", "stroke-width": 0.07 }, partG);
-      el("rect", { x: 22.5, y: 1.25, width: 0.50, height: 31.25, fill: "#ece3d7", stroke: "#7c6b5d", "stroke-width": 0.07 }, partG);
+      el("rect", { x: SX, y: 22.0, width: 0.50, height: 20.75, fill: "#ece3d7", stroke: "#7c6b5d", "stroke-width": 0.07 }, partG);
+      el("rect", { x: 22.5, y: 12.5, width: 0.50, height: 20.00, fill: "#ece3d7", stroke: "#7c6b5d", "stroke-width": 0.07 }, partG);
+      el("rect", { x: 22.5, y: 12.5, width: 4.25, height: 0.50, fill: "#ece3d7", stroke: "#7c6b5d", "stroke-width": 0.07 }, partG);
 
-      // doors: dining room off lower hall, kitchen cased doorway north from lower hall, pantry door off kitchen
-      drawDoorV(partG, flowG, 15.25, 34.5, 2.8, "left", "start", "hinged");
-      drawDoorH(partG, flowG, 17.2, 21.75, 3.2, "up", "start", "cased");
-      drawDoorV(partG, flowG, 22.75, 17.4, 2.8, "left", "start", "hinged");
+      // doors: dining off hall, cased kitchen-to-dining opening, cased hall-to-kitchen opening, butler's pantry door
+      drawDoorV(partG, flowG, SX + 0.25, 36.6, 2.8, "left", "end", "hinged");
+      drawDoorH(partG, flowG, 6.8, 21.75, 3.0, "up", "start", "cased");
+      drawDoorH(partG, flowG, 17.0, 21.75, 3.2, "up", "start", "cased");
+      drawDoorV(partG, flowG, 22.75, 15.8, 2.6, "left", "end", "hinged");
 
-      // kitchen furniture
-      el("rect", { x: 1.5, y: 1.35, width: 12.2, height: 2.25, fill: "#efe6da", stroke: "#756456", "stroke-width": 0.06 }, furnG);
-      el("rect", { x: 5.8, y: 1.65, width: 2.8, height: 1.65, rx: 0.15, fill: "#fcf9f3", stroke: "#756456", "stroke-width": 0.055 }, furnG);
+      // kitchen counter & farmhouse sink centred squarely under paired north window
+      el("rect", { x: 1.35, y: 1.35, width: 11.65, height: 2.25, fill: "#efe6da", stroke: "#756456", "stroke-width": 0.06 }, furnG);
+      el("rect", { x: 5.4, y: 1.55, width: 2.8, height: 1.85, rx: 0.14, fill: "#fcf9f3", stroke: "#756456", "stroke-width": 0.06 }, furnG);
+      el("circle", { cx: 6.8, cy: 2.55, r: 0.16, fill: "none", stroke: "#756456", "stroke-width": 0.045 }, furnG);
       // west range tied to flue 1
       el("rect", { x: 2.75, y: 7.1, width: 2.2, height: 3.6, fill: "#e6ddd0", stroke: "#756456", "stroke-width": 0.065 }, furnG);
       [[3.4, 8.0], [4.3, 8.0], [3.4, 9.8], [4.3, 9.8]].forEach(([bx, by]) => el("circle", { cx: bx, cy: by, r: 0.34, fill: "none", stroke: "#756456", "stroke-width": 0.045 }, furnG));
-      // open wall shelving along east kitchen wall
-      el("rect", { x: 21.45, y: 3.2, width: 1.0, height: 8.8, fill: "#e2d4c2", stroke: "#756456", "stroke-width": 0.055 }, furnG);
-      // rectangular 4-chair kitchen table
-      el("rect", { x: 8.8, y: 10.6, width: 6.4, height: 3.5, rx: 0.18, fill: "#e2d4c2", stroke: "#756456", "stroke-width": 0.065 }, furnG);
-      [[10.2, 9.45], [13.2, 9.45], [10.2, 14.35], [13.2, 14.35]].forEach(([cx, cy]) => el("rect", { x: cx, y: cy, width: 1.6, height: 0.9, rx: 0.15, fill: "#efe6da", stroke: "#756456", "stroke-width": 0.05 }, furnG));
-      // pantry / larder wall north of clear stair landing
-      el("rect", { x: 23.0, y: 1.35, width: 3.7, height: 20.1, fill: "#f2ece3", stroke: "#99887a", "stroke-width": 0.055, "stroke-dasharray": "0.28 0.22" }, furnG);
-      txt(lblG, 24.85, 9.2, "pantry", { "font-size": 0.56, fill: "#857567", transform: "rotate(-90 24.85 9.2)" });
+      // open wall shelving along north wall directly beside the garden door
+      el("rect", { x: 13.8, y: 1.35, width: 4.6, height: 1.0, fill: "#e2d4c2", stroke: "#756456", "stroke-width": 0.055 }, furnG);
+      el("line", { x1: 13.8, y1: 1.68, x2: 18.4, y2: 1.68, stroke: "#99887a", "stroke-width": 0.035 }, furnG);
+      el("line", { x1: 13.8, y1: 2.02, x2: 18.4, y2: 2.02, stroke: "#99887a", "stroke-width": 0.035 }, furnG);
+      // rectangular 4-chair kitchen table positioned cleanly between counter and south wall
+      el("rect", { x: 10.6, y: 9.0, width: 6.4, height: 3.5, rx: 0.18, fill: "#e2d4c2", stroke: "#756456", "stroke-width": 0.065 }, furnG);
+      [[11.6, 7.85], [14.6, 7.85], [11.6, 12.75], [14.6, 12.75]].forEach(([cx, cy]) => el("rect", { x: cx, y: cy, width: 1.6, height: 0.9, rx: 0.15, fill: "#efe6da", stroke: "#756456", "stroke-width": 0.05 }, furnG));
 
-      // dining room round 6-chair table + sideboard
-      el("circle", { cx: 8.6, cy: 32.0, r: 3.2, fill: "#e2d4c2", stroke: "#756456", "stroke-width": 0.065 }, furnG);
+      // butler's pantry l-shelving
+      el("rect", { x: 25.4, y: 13.15, width: 1.25, height: 8.2, fill: "#efe6da", stroke: "#99887a", "stroke-width": 0.05, "stroke-dasharray": "0.24 0.18" }, furnG);
+      el("rect", { x: 23.15, y: 13.15, width: 2.25, height: 1.15, fill: "#efe6da", stroke: "#99887a", "stroke-width": 0.05, "stroke-dasharray": "0.24 0.18" }, furnG);
+
+      // dining room round 6-chair table (rotated 30 deg for clean clearances) + sideboard
+      el("circle", { cx: 8.2, cy: 32.0, r: 2.9, fill: "#e2d4c2", stroke: "#756456", "stroke-width": 0.065 }, furnG);
       for (let i = 0; i < 6; i++) {
-        const a = (i * Math.PI) / 3;
-        el("circle", { cx: 8.6 + Math.cos(a) * 4.05, cy: 32.0 + Math.sin(a) * 4.05, r: 0.72, fill: "#efe6da", stroke: "#756456", "stroke-width": 0.05 }, furnG);
+        const a = (i * Math.PI) / 3 + Math.PI / 6;
+        el("circle", { cx: 8.2 + Math.cos(a) * 3.65, cy: 32.0 + Math.sin(a) * 3.65, r: 0.62, fill: "#efe6da", stroke: "#756456", "stroke-width": 0.05 }, furnG);
       }
-      el("rect", { x: 1.5, y: 27.6, width: 1.6, height: 8.8, fill: "#e2d4c2", stroke: "#756456", "stroke-width": 0.055 }, furnG);
+      el("rect", { x: 1.45, y: 27.6, width: 1.35, height: 8.8, fill: "#e2d4c2", stroke: "#756456", "stroke-width": 0.055 }, furnG);
 
       // stair flow arrow UP north
       arrowLine(flowG, st.x + st.w / 2, st.y + st.h - 0.9, st.x + st.w / 2, st.y + 1.0);
       txt(flowG, st.x + st.w / 2, st.y + st.h + 1.05, "up ↑", { "font-family": "Verdana, sans-serif", "font-size": 0.56, fill: "#5a4b3f" });
 
       // room labels (all lowercase)
-      txt(lblG, 11.4, 7.6, "the kitchen", { "font-size": 0.86 });
-      txt(lblG, 11.4, 8.65, "21.3′ × 20.3′ · ~422 sq ft", { "font-family": "'Inconsolata', Consolas, monospace", "font-size": 0.52, fill: "#857567" });
-      txt(lblG, 8.2, 24.4, "dining room", { "font-size": 0.86 });
-      txt(lblG, 8.2, 25.45, "13.8′ × 20.8′ · ~285 sq ft", { "font-family": "'Inconsolata', Consolas, monospace", "font-size": 0.52, fill: "#857567" });
-      txt(lblG, 19.2, 37.8, "lower hall", { "font-size": 0.74, fill: "#857567" });
+      txt(lblG, 13.8, 5.9, "the kitchen", { "font-size": 0.86 });
+      txt(lblG, 13.8, 6.95, "l-shaped · ~470 sq ft", { "font-family": "'Inconsolata', Consolas, monospace", "font-size": 0.52, fill: "#857567" });
+      txt(lblG, 24.4, 17.25, "pantry", { "font-size": 0.58, fill: "#857567", transform: "rotate(-90 24.4 17.25)" });
+      txt(lblG, 8.2, 24.3, "dining room", { "font-size": 0.86 });
+      txt(lblG, 8.2, 25.35, "13.3′ × 20.8′ · ~275 sq ft", { "font-family": "'Inconsolata', Consolas, monospace", "font-size": 0.52, fill: "#857567" });
+      txt(lblG, 19.6, 37.8, "lower hall", { "font-size": 0.74, fill: "#857567" });
 
-      // clickable leaf hit rects
-      hitRect(hitG, 1.25, 1.25, 21.25, 20.25, "gf-kitchen");
-      hitRect(hitG, 1.25, 22.0, 13.75, 20.75, "gf-dining");
-      hitPoly(hitG, "15.5,22.0 22.5,22.0 22.5,32.5 26.75,32.5 26.75,42.75 15.5,42.75", "gf-hall");
+      // clickable leaf hit rects & polygons (zero overlap, zero unclickable voids)
+      hitPoly(hitG, "1.25,1.25 26.75,1.25 26.75,12.5 22.5,12.5 22.5,21.5 1.25,21.5", "gf-kitchen");
+      hitRect(hitG, 23.0, 13.0, 3.75, 8.5, "gf-pantry");
+      hitRect(hitG, 1.25, 22.0, SX - 1.25, 20.75, "gf-dining");
+      hitPoly(hitG, `${SX + 0.5},22.0 22.5,22.0 22.5,32.5 26.75,32.5 26.75,42.75 ${SX + 0.5},42.75`, "gf-hall");
       hitRect(hitG, ch.x, ch.y, ch.w, ch.h, "flue-ground");
       hitRect(hitG, st.x, st.y, st.w, st.h, "stair-ground");
     }
@@ -1318,25 +1380,26 @@
           el("line", { x1: wx, y1: D - T / 2, x2: wx + b.w, y2: D - T / 2, stroke: "#756456", "stroke-width": 0.05 }, svg);
         }
       });
-      // single tall rear sash window inside sitting room
-      el("rect", { x: 12.2, y: 0, width: 4.4, height: T, fill: "#d5dfe4", stroke: "#756456", "stroke-width": 0.07 }, svg);
-      el("line", { x1: 12.2, y1: T / 2, x2: 16.6, y2: T / 2, stroke: "#756456", "stroke-width": 0.05 }, svg);
+      // primary tall rear sash window + aligned east rear window (cx = 21.1' over garden door)
+      [[12.2, 4.4], [19.5, 3.2]].forEach(([wx, ww]) => {
+        el("rect", { x: wx, y: 0, width: ww, height: T, fill: "#d5dfe4", stroke: "#756456", "stroke-width": 0.07 }, svg);
+        el("line", { x1: wx, y1: T / 2, x2: wx + ww, y2: T / 2, stroke: "#756456", "stroke-width": 0.05 }, svg);
+      });
 
-      // interior partitions (with 3.5' hall strip x=19.0..22.5 reaching north stair landing independently!)
+      // interior partitions (full-width sitting room — sealed ne wall eliminated; 4.0' hall strip to north landing)
       el("rect", { x: 1.25, y: 21.5, width: 17.75, height: 0.50, fill: "#ece3d7", stroke: "#7c6b5d", "stroke-width": 0.07 }, partG);
       el("rect", { x: 18.5, y: 16.75, width: 0.50, height: 4.75, fill: "#ece3d7", stroke: "#7c6b5d", "stroke-width": 0.07 }, partG);
       el("rect", { x: 18.5, y: 16.75, width: 8.25, height: 0.50, fill: "#ece3d7", stroke: "#7c6b5d", "stroke-width": 0.07 }, partG);
-      el("rect", { x: 15.0, y: 22.0, width: 0.50, height: 20.75, fill: "#ece3d7", stroke: "#7c6b5d", "stroke-width": 0.07 }, partG);
-      el("rect", { x: 22.5, y: 1.25, width: 0.50, height: 15.50, fill: "#ece3d7", stroke: "#7c6b5d", "stroke-width": 0.07 }, partG);
+      el("rect", { x: SX, y: 22.0, width: 0.50, height: 20.75, fill: "#ece3d7", stroke: "#7c6b5d", "stroke-width": 0.07 }, partG);
       railEdge(partG, 23.0, 21.5, 23.0, 32.5);
 
-      // doors: sitting room north, study west (hall connects straight north to 4.25' stair landing)
-      drawDoorH(partG, flowG, 15.55, 21.75, 2.7, "up", "start", "hinged");
-      drawDoorV(partG, flowG, 15.25, 34.5, 2.8, "left", "start", "hinged");
+      // doors: sitting room north, study west (south-hinged clear of desk)
+      drawDoorH(partG, flowG, 15.4, 21.75, 2.7, "up", "start", "hinged");
+      drawDoorV(partG, flowG, SX + 0.25, 36.6, 2.8, "left", "end", "hinged");
 
-      // sitting room furnishings
+      // sitting room furnishings (west hearth group preserved + reclaimed east reading corner)
       el("rect", { x: 2.75, y: 7.0, width: 1.35, height: 4.0, fill: "#e6d6c6", stroke: "#b58c84", "stroke-width": 0.065 }, furnG);
-      // christmas tree tucked snugly into north-west corner beside fireplace & bookcase
+      // christmas tree tucked into north-west corner
       el("circle", { cx: 4.5, cy: 3.3, r: 1.75, fill: "rgba(133,145,122,0.26)", stroke: "#6c7d65", "stroke-width": 0.07, "stroke-dasharray": "0.24 0.18" }, furnG);
       el("circle", { cx: 4.5, cy: 3.3, r: 0.34, fill: "#c9a86c" }, furnG);
       // built-in bookcase beside tall rear sash window
@@ -1345,11 +1408,15 @@
       el("rect", { x: 5.6, y: 6.0, width: 10.2, height: 8.6, fill: "#f0e3de", stroke: "#d6b9b1", "stroke-width": 0.055 }, furnG);
       el("rect", { x: 11.4, y: 7.2, width: 3.2, height: 6.4, rx: 0.45, fill: "#e6cfc9", stroke: "#756456", "stroke-width": 0.065 }, furnG);
       el("circle", { cx: 8.6, cy: 10.3, r: 1.65, fill: "#e2d4c2", stroke: "#756456", "stroke-width": 0.06 }, furnG);
+      // reclaimed east wing: occasional side table, reading armchair & slender console
+      el("circle", { cx: 21.1, cy: 4.2, r: 1.0, fill: "#e2d4c2", stroke: "#756456", "stroke-width": 0.055 }, furnG);
+      el("rect", { x: 21.8, y: 12.2, width: 2.2, height: 2.2, rx: 0.4, fill: "#e9d8cf", stroke: "#756456", "stroke-width": 0.055 }, furnG);
+      el("rect", { x: 25.1, y: 6.8, width: 1.45, height: 6.0, fill: "#e2d4c2", stroke: "#756456", "stroke-width": 0.055 }, furnG);
 
-      // minimal period study / library furnishings
+      // minimal period study / library furnishings (desk drawn closer to west bookcase)
       el("rect", { x: 1.45, y: 24.0, width: 1.35, height: 11.2, fill: "#e2d4c2", stroke: "#756456", "stroke-width": 0.055 }, furnG);
-      el("rect", { x: 6.2, y: 31.8, width: 4.8, height: 2.5, fill: "#e2d4c2", stroke: "#756456", "stroke-width": 0.06 }, furnG);
-      el("rect", { x: 7.5, y: 28.4, width: 2.2, height: 2.0, rx: 0.35, fill: "#efe6da", stroke: "#756456", "stroke-width": 0.055 }, furnG);
+      el("rect", { x: 4.4, y: 31.6, width: 4.6, height: 2.4, fill: "#e2d4c2", stroke: "#756456", "stroke-width": 0.06 }, furnG);
+      el("rect", { x: 5.6, y: 28.4, width: 2.2, height: 2.0, rx: 0.35, fill: "#efe6da", stroke: "#756456", "stroke-width": 0.055 }, furnG);
 
       // mid-floor stacked straight stair break line + UP & DN arrows
       el("line", { x1: st.x, y1: st.y + st.h * 0.50, x2: st.x + st.w, y2: st.y + st.h * 0.44, stroke: "#5a4b3f", "stroke-width": 0.075 }, furnG);
@@ -1360,16 +1427,16 @@
       txt(flowG, st.x + st.w / 2, st.y - 0.55, "dn ↓", { "font-family": "Verdana, sans-serif", "font-size": 0.56, fill: "#857567" });
 
       // room labels
-      txt(lblG, 10.6, 17.5, "the sitting room", { "font-size": 0.86 });
-      txt(lblG, 10.6, 18.55, "l-shaped · ~403 sq ft", { "font-family": "'Inconsolata', Consolas, monospace", "font-size": 0.52, fill: "#857567" });
-      txt(lblG, 8.2, 24.4, "study / library", { "font-size": 0.84 });
-      txt(lblG, 8.2, 25.45, "13.8′ × 20.8′ · ~285 sq ft", { "font-family": "'Inconsolata', Consolas, monospace", "font-size": 0.52, fill: "#857567" });
-      txt(lblG, 19.0, 36.8, "entry hall", { "font-size": 0.74, fill: "#857567" });
+      txt(lblG, 10.4, 17.5, "the sitting room", { "font-size": 0.86 });
+      txt(lblG, 10.4, 18.55, "l-shaped · ~469 sq ft", { "font-family": "'Inconsolata', Consolas, monospace", "font-size": 0.52, fill: "#857567" });
+      txt(lblG, 8.0, 24.3, "study / library", { "font-size": 0.84 });
+      txt(lblG, 8.0, 25.35, "13.3′ × 20.8′ · ~275 sq ft", { "font-family": "'Inconsolata', Consolas, monospace", "font-size": 0.52, fill: "#857567" });
+      txt(lblG, 19.6, 36.8, "entry hall", { "font-size": 0.74, fill: "#857567" });
 
-      // clickable leaf hit shapes (l-shaped sitting room + entry hall corridor to north landing)
-      hitPoly(hitG, "1.25,1.25 22.5,1.25 22.5,16.75 18.5,16.75 18.5,21.5 1.25,21.5", "pa-sitting");
-      hitRect(hitG, 1.25, 22.0, 13.75, 20.75, "pa-study");
-      hitPoly(hitG, "19.0,17.25 26.75,17.25 26.75,21.5 22.5,21.5 22.5,32.5 26.75,32.5 26.75,42.75 15.5,42.75 15.5,22.0 19.0,22.0", "pa-hall");
+      // clickable leaf hit shapes (full-width sitting room + corridor to north landing)
+      hitPoly(hitG, "1.25,1.25 26.75,1.25 26.75,16.75 18.5,16.75 18.5,21.5 1.25,21.5", "pa-sitting");
+      hitRect(hitG, 1.25, 22.0, SX - 1.25, 20.75, "pa-study");
+      hitPoly(hitG, `19.0,17.25 26.75,17.25 26.75,21.5 23.0,21.5 23.0,32.5 26.75,32.5 26.75,42.75 ${SX + 0.5},42.75 ${SX + 0.5},22.0 19.0,22.0`, "pa-hall");
       hitRect(hitG, ch.x, ch.y, ch.w, ch.h, "flue-parlour");
       hitRect(hitG, st.x, st.y, st.w, st.h, "stair-parlour");
     }
@@ -1384,65 +1451,87 @@
           el("line", { x1: wx, y1: D - T, x2: wx + b.w, y2: D, stroke: "#8c9aa1", "stroke-width": 0.05, "stroke-dasharray": "0.22 0.18" }, svg);
         }
       });
-      // rear bedroom sash windows overlooking the garden
-      [[8.6, 3.4], [15.0, 3.4]].forEach(([wx, ww]) => {
+      // rear bedroom sash windows aligned harmoniously with lower floors (cx = 6.8' and cx = 21.1')
+      [[5.1, 3.4], [19.5, 3.2]].forEach(([wx, ww]) => {
         el("rect", { x: wx, y: 0, width: ww, height: T, fill: "#d5dfe4", stroke: "#756456", "stroke-width": 0.07 }, svg);
         el("line", { x1: wx, y1: T / 2, x2: wx + ww, y2: T / 2, stroke: "#756456", "stroke-width": 0.05 }, svg);
       });
 
-      // partitions: compact front bathroom, generous l-shaped bedroom + dressing nook, independent corridor strip
+      // partitions: full-width rear bedroom (sealed ne wall eliminated), west walk-in closet on y=21.5' datum, compact front bath
       el("rect", { x: 1.25, y: 28.0, width: 17.75, height: 0.50, fill: "#ece3d7", stroke: "#7c6b5d", "stroke-width": 0.07 }, partG);
       el("rect", { x: 18.5, y: 16.75, width: 0.50, height: 11.75, fill: "#ece3d7", stroke: "#7c6b5d", "stroke-width": 0.07 }, partG);
       el("rect", { x: 18.5, y: 16.75, width: 8.25, height: 0.50, fill: "#ece3d7", stroke: "#7c6b5d", "stroke-width": 0.07 }, partG);
-      el("rect", { x: 15.0, y: 28.5, width: 0.50, height: 14.25, fill: "#ece3d7", stroke: "#7c6b5d", "stroke-width": 0.07 }, partG);
-      el("rect", { x: 22.5, y: 1.25, width: 0.50, height: 15.50, fill: "#ece3d7", stroke: "#7c6b5d", "stroke-width": 0.07 }, partG);
-      // balustrades strictly along drop edges (north landing at y=21.5 stays wide open!)
+      el("rect", { x: SX, y: 28.5, width: 0.50, height: 14.25, fill: "#ece3d7", stroke: "#7c6b5d", "stroke-width": 0.07 }, partG);
+      // walk-in closet walls
+      el("rect", { x: 1.25, y: 21.5, width: 7.25, height: 0.50, fill: "#ece3d7", stroke: "#7c6b5d", "stroke-width": 0.07 }, partG);
+      el("rect", { x: 8.0, y: 22.0, width: 0.50, height: 6.00, fill: "#ece3d7", stroke: "#7c6b5d", "stroke-width": 0.07 }, partG);
+      // balustrades strictly along drop edges (north landing at y=21.5' stays wide open)
       railEdge(partG, 23.0, 21.5, 23.0, 32.5);
       railEdge(partG, 23.0, 32.5, 26.75, 32.5);
 
-      // doors: primary bedroom west off corridor strip; bathroom west off bay 3 landing
-      drawDoorV(partG, flowG, 18.75, 23.2, 2.9, "left", "start", "hinged");
-      drawDoorV(partG, flowG, 15.25, 30.8, 2.7, "left", "start", "hinged");
+      // doors: primary bedroom off corridor; walk-in closet north; bathroom west off bay 3 landing
+      drawDoorV(partG, flowG, 18.75, 23.0, 2.9, "left", "start", "hinged");
+      drawDoorH(partG, flowG, 4.4, 21.75, 2.6, "up", "start", "hinged");
+      drawDoorV(partG, flowG, SX + 0.25, 30.8, 2.7, "left", "start", "hinged");
 
-      // primary bedroom: reading fireplace + armchair + double bed + dressing wardrobe
+      // primary bedroom: reading fireplace + armchair + double bed on east party wall + bedside tables
       el("rect", { x: 2.75, y: 7.0, width: 1.25, height: 4.0, fill: "#e6d6c6", stroke: "#b58c84", "stroke-width": 0.06 }, furnG);
-      el("rect", { x: 5.8, y: 7.7, width: 2.4, height: 2.4, rx: 0.4, fill: "#e9d8cf", stroke: "#756456", "stroke-width": 0.06 }, furnG);
-      el("circle", { cx: 6.2, cy: 11.4, r: 0.85, fill: "#e2d4c2", stroke: "#756456", "stroke-width": 0.05 }, furnG);
-      // double bed on rear east wall facing west
-      el("rect", { x: 16.1, y: 8.2, width: 6.1, height: 6.8, rx: 0.25, fill: "#fcf9f3", stroke: "#756456", "stroke-width": 0.065 }, furnG);
-      el("rect", { x: 16.1, y: 8.2, width: 2.4, height: 6.8, fill: "#ead3cc", stroke: "#d6b9b1", "stroke-width": 0.05 }, furnG);
-      el("rect", { x: 20.5, y: 8.8, width: 1.3, height: 2.5, rx: 0.2, fill: "#f4efe6", stroke: "#756456", "stroke-width": 0.045 }, furnG);
-      el("rect", { x: 20.5, y: 11.9, width: 1.3, height: 2.5, rx: 0.2, fill: "#f4efe6", stroke: "#756456", "stroke-width": 0.045 }, furnG);
-      // dressing nook wardrobe
-      el("rect", { x: 1.45, y: 20.0, width: 2.1, height: 7.2, fill: "#e2d4c2", stroke: "#756456", "stroke-width": 0.055 }, furnG);
+      el("rect", { x: 6.0, y: 7.8, width: 2.4, height: 2.4, rx: 0.4, fill: "#e9d8cf", stroke: "#756456", "stroke-width": 0.06 }, furnG);
+      el("circle", { cx: 6.4, cy: 11.4, r: 0.85, fill: "#e2d4c2", stroke: "#756456", "stroke-width": 0.05 }, furnG);
+      // double bed centered against east exterior party wall facing west toward hearth
+      el("rect", { x: 20.4, y: 7.8, width: 6.15, height: 6.8, rx: 0.25, fill: "#fcf9f3", stroke: "#756456", "stroke-width": 0.065 }, furnG);
+      el("rect", { x: 20.4, y: 7.8, width: 2.4, height: 6.8, fill: "#ead3cc", stroke: "#d6b9b1", "stroke-width": 0.05 }, furnG);
+      el("rect", { x: 24.95, y: 8.4, width: 1.3, height: 2.5, rx: 0.2, fill: "#f4efe6", stroke: "#756456", "stroke-width": 0.045 }, furnG);
+      el("rect", { x: 24.95, y: 11.5, width: 1.3, height: 2.5, rx: 0.2, fill: "#f4efe6", stroke: "#756456", "stroke-width": 0.045 }, furnG);
+      // bedside tables
+      el("rect", { x: 24.8, y: 5.9, width: 1.75, height: 1.5, rx: 0.1, fill: "#e2d4c2", stroke: "#756456", "stroke-width": 0.05 }, furnG);
+      el("rect", { x: 24.8, y: 15.0, width: 1.75, height: 1.4, rx: 0.1, fill: "#e2d4c2", stroke: "#756456", "stroke-width": 0.05 }, furnG);
 
-      // compact bathroom: bathtub, separate shower, vanity sink, toilet bowl
-      el("rect", { x: 1.55, y: 36.8, width: 2.8, height: 5.7, rx: 1.1, fill: "#fcf9f3", stroke: "#756456", "stroke-width": 0.06 }, furnG);
-      el("rect", { x: 1.95, y: 37.3, width: 2.0, height: 4.7, rx: 0.85, fill: "#e6eef0", stroke: "#8c9aa1", "stroke-width": 0.045 }, furnG);
+      // dressing alcove linen chest (clear of bedroom entry door swing)
+      el("rect", { x: 9.4, y: 26.2, width: 3.8, height: 1.6, fill: "#e2d4c2", stroke: "#756456", "stroke-width": 0.055 }, furnG);
+
+      // walk-in closet hanging rails / hatched shelves along west and south walls
+      el("rect", { x: 1.4, y: 22.15, width: 1.7, height: 5.7, fill: "#efe6da", stroke: "#99887a", "stroke-width": 0.05 }, furnG);
+      for (let ry = 22.8; ry < 27.6; ry += 0.68) {
+        el("line", { x1: 1.4, y1: ry, x2: 3.1, y2: ry, stroke: "#b8a898", "stroke-width": 0.035 }, furnG);
+      }
+      el("rect", { x: 3.1, y: 26.2, width: 4.75, height: 1.65, fill: "#efe6da", stroke: "#99887a", "stroke-width": 0.05 }, furnG);
+      for (let rx = 3.7; rx < 7.6; rx += 0.68) {
+        el("line", { x1: rx, y1: 26.2, x2: rx, y2: 27.85, stroke: "#b8a898", "stroke-width": 0.035 }, furnG);
+      }
+
+      // compact bathroom: bathtub, optional shower, vanity centred on solid bay 1-2 pier, toilet bowl
+      el("rect", { x: 1.55, y: 36.7, width: 2.8, height: 5.7, rx: 1.1, fill: "#fcf9f3", stroke: "#756456", "stroke-width": 0.06 }, furnG);
+      el("rect", { x: 1.95, y: 37.2, width: 2.0, height: 4.7, rx: 0.85, fill: "#e6eef0", stroke: "#8c9aa1", "stroke-width": 0.045 }, furnG);
       el("rect", { x: 1.55, y: 28.8, width: 3.4, height: 3.4, fill: "#edf2f3", stroke: "#8c9aa1", "stroke-width": 0.055 }, furnG);
       el("line", { x1: 1.55, y1: 28.8, x2: 4.95, y2: 32.2, stroke: "#b4c2c7", "stroke-width": 0.045 }, furnG);
       el("line", { x1: 4.95, y1: 28.8, x2: 1.55, y2: 32.2, stroke: "#b4c2c7", "stroke-width": 0.045 }, furnG);
-      el("rect", { x: 7.6, y: 40.4, width: 2.8, height: 2.1, rx: 0.25, fill: "#fcf9f3", stroke: "#756456", "stroke-width": 0.055 }, furnG);
-      el("ellipse", { cx: 9.0, cy: 41.45, rx: 0.9, ry: 0.65, fill: "#e6eef0", stroke: "#8c9aa1", "stroke-width": 0.045 }, furnG);
-      el("rect", { x: 12.2, y: 41.2, width: 1.7, height: 1.1, rx: 0.15, fill: "#fcf9f3", stroke: "#756456", "stroke-width": 0.05 }, furnG);
-      el("ellipse", { cx: 13.05, cy: 39.8, rx: 0.82, ry: 1.1, fill: "#fcf9f3", stroke: "#756456", "stroke-width": 0.055 }, furnG);
+      // vanity sink on solid pier (x = 5.8' to 9.0') between frosted windows
+      el("rect", { x: 6.0, y: 40.5, width: 2.8, height: 2.05, rx: 0.25, fill: "#fcf9f3", stroke: "#756456", "stroke-width": 0.055 }, furnG);
+      el("ellipse", { cx: 7.4, cy: 41.52, rx: 0.9, ry: 0.62, fill: "#e6eef0", stroke: "#8c9aa1", "stroke-width": 0.045 }, furnG);
+      // toilet clear of bay 2 window (ends at x = 12.2')
+      el("rect", { x: 12.45, y: 41.2, width: 1.7, height: 1.1, rx: 0.15, fill: "#fcf9f3", stroke: "#756456", "stroke-width": 0.05 }, furnG);
+      el("ellipse", { cx: 13.3, cy: 39.8, rx: 0.82, ry: 1.1, fill: "#fcf9f3", stroke: "#756456", "stroke-width": 0.055 }, furnG);
 
-      // stair flow arrow DN south (step-off opens unobstructed northward!)
+      // stair flow arrow DN south (step-off opens unobstructed northward)
       arrowLine(flowG, st.x + st.w / 2, st.y + 0.95, st.x + st.w / 2, st.y + st.h - 0.9);
       txt(flowG, st.x + st.w / 2, st.y - 0.55, "dn ↓", { "font-family": "Verdana, sans-serif", "font-size": 0.56, fill: "#5a4b3f" });
 
       // room labels
-      txt(lblG, 10.6, 17.5, "primary bedroom", { "font-size": 0.86 });
-      txt(lblG, 10.6, 18.55, "l-shaped · ~515 sq ft", { "font-family": "'Inconsolata', Consolas, monospace", "font-size": 0.52, fill: "#857567" });
-      txt(lblG, 8.2, 24.4, "dressing nook", { "font-size": 0.62, fill: "#857567" });
-      txt(lblG, 9.2, 34.8, "bathroom", { "font-size": 0.84 });
-      txt(lblG, 9.2, 35.85, "13.8′ × 14.3′ · ~196 sq ft", { "font-family": "'Inconsolata', Consolas, monospace", "font-size": 0.50, fill: "#857567" });
+      txt(lblG, 14.3, 11.2, "primary bedroom", { "font-size": 0.86 });
+      txt(lblG, 14.3, 12.25, "l-shaped · ~534 sq ft", { "font-family": "'Inconsolata', Consolas, monospace", "font-size": 0.52, fill: "#857567" });
+      txt(lblG, 5.5, 24.45, "closet", { "font-size": 0.62, fill: "#857567" });
+      txt(lblG, 5.5, 25.35, "6.8′ × 6.0′", { "font-family": "'Inconsolata', Consolas, monospace", "font-size": 0.48, fill: "#857567" });
+      txt(lblG, 13.5, 20.6, "dressing alcove", { "font-size": 0.58, fill: "#857567" });
+      txt(lblG, 8.8, 34.8, "bathroom", { "font-size": 0.84 });
+      txt(lblG, 8.8, 35.85, "13.3′ × 14.3′ · ~189 sq ft", { "font-family": "'Inconsolata', Consolas, monospace", "font-size": 0.50, fill: "#857567" });
       txt(lblG, 20.6, 36.8, "landing", { "font-size": 0.72, fill: "#857567" });
 
-      // clickable leaf hit shapes (l-shaped bedroom + independent corridor to north landing)
-      hitPoly(hitG, "1.25,1.25 22.5,1.25 22.5,16.75 18.5,16.75 18.5,28.0 1.25,28.0", "up-bedroom");
-      hitRect(hitG, 1.25, 28.5, 13.75, 14.25, "up-bath");
-      hitPoly(hitG, "19.0,17.25 26.75,17.25 26.75,21.5 22.5,21.5 22.5,32.5 26.75,32.5 26.75,42.75 15.5,42.75 15.5,28.5 19.0,28.5", "up-landing");
+      // clickable leaf hit shapes (full-width bedroom, distinct walk-in closet, independent corridor to north landing)
+      hitPoly(hitG, "1.25,1.25 26.75,1.25 26.75,16.75 18.5,16.75 18.5,28.0 8.5,28.0 8.5,21.5 1.25,21.5", "up-bedroom");
+      hitRect(hitG, 1.25, 22.0, 6.75, 6.0, "up-closet");
+      hitRect(hitG, 1.25, 28.5, SX - 1.25, 14.25, "up-bath");
+      hitPoly(hitG, `19.0,17.25 26.75,17.25 26.75,21.5 23.0,21.5 23.0,32.5 26.75,32.5 26.75,42.75 ${SX + 0.5},42.75 ${SX + 0.5},28.5 19.0,28.5`, "up-landing");
       hitRect(hitG, ch.x, ch.y, ch.w, ch.h, "flue-upper");
       hitRect(hitG, st.x, st.y, st.w, st.h, "stair-upper");
     }
@@ -1548,9 +1637,9 @@
       <span class="inspector-badge">ready</span>
       <h3 class="inspector-heading">select a room or anchor</h3>
       <p class="inspector-dims">outer shell: 28.0′ × 44.0′ (~8.53&nbsp;m × 13.41&nbsp;m)</p>
-      <p class="inspector-copy">click any room, the staircase shaft, any flue, a specific window, the front door, the stoop, or the lower brick facade to inspect proportional dimensions, layout alignment, and key details.</p>
+      <p class="inspector-copy">click any room, pantry, walk-in closet, staircase shaft, flue, specific window, front door, stoop, or lower brick facade to inspect proportional dimensions, layout alignment, and key details.</p>
       <ul class="inspector-list">
-        <li>all 3 plans share identical 15″ masonry party walls and rear/front facades.</li>
+        <li>all 3 plans share identical 15″ masonry party walls, rear/front facades, and an aligned x = 14.5′ interior spine.</li>
         <li>bay 3 front door aligns directly with the upper window above and solid under-stoop masonry below.</li>
         <li>use <em>stacked overlay</em> to verify wall, flue, and stair-shaft alignment pixel for pixel.</li>
       </ul>
